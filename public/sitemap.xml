@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+
+  <!-- Homepage - Vidraçaria Londrina -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.vidracarialondrina.com.br/images/vidracaria-londrina-home.jpg</image:loc>
+      <image:title>Vidraçaria Londrina - Vitral Vidros</image:title>
+      <image:caption>Melhor vidraçaria de Londrina especializada em box para banheiro, espelhos e fachadas de vidro</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Serviços - Box, Espelhos, Fachadas -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/servicos</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.vidracarialondrina.com.br/images/servicos-vidracaria.jpg</image:loc>
+      <image:title>Serviços de Vidraçaria em Londrina</image:title>
+      <image:caption>Box para banheiro, espelhos decorativos, fachadas de vidro, portas automáticas e muito mais</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Sobre a Empresa -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/sobre</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Portfólio de Projetos -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/portfolio</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vidracarialondrina.com.br/images/portfolio-projetos.jpg</image:loc>
+      <image:title>Portfólio Vidraçaria Londrina</image:title>
+      <image:caption>Projetos executados de box de vidro, espelhos e fachadas em Londrina</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Contato -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/contato</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Páginas de Serviços Específicos -->
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/box-banheiro-londrina</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/espelhos-londrina</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/fachadas-vidro-londrina</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/portas-automaticas-londrina</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.vidracarialondrina.com.br/vidro-temperado-londrina</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+</urlset>
