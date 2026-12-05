@@ -1,5 +1,6 @@
 import { CheckCircle2, MessageCircle, Ruler, FileText, Wrench } from 'lucide-react';
-import AnimatedSection from '../components/AnimatedSection';
+import ComoFunciona from '../components/ComoFunciona';
+import type { Passo } from '../components/ComoFunciona';
 import SEOHead from '../components/SEOHead';
 import servicos from '../servicos.json';
 
@@ -21,7 +22,7 @@ export type Servico = {
 export const SERVICOS = servicos as Servico[];
 
 // Passo a passo do atendimento (igual para todos os serviços)
-const PASSOS = [
+const PASSOS: Passo[] = [
   { icone: MessageCircle, titulo: 'Chame no WhatsApp', texto: 'Mande uma foto do local e as medidas aproximadas.' },
   { icone: Ruler, titulo: 'Medição no local', texto: 'A gente vai até você e tira a medida certa.' },
   { icone: FileText, titulo: 'Orçamento grátis', texto: 'Você recebe o valor, com parcelamento em até 18x.' },
@@ -111,40 +112,12 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-navy-800 via-navy-700 to-navy-800 text-white py-20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Como funciona</h2>
-          <p className="text-center text-gray-300 mb-14">Do primeiro contato até a instalação, em 4 passos</p>
-          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="hidden md:block absolute top-10 left-[12%] right-[12%] h-1 bg-gradient-to-r from-primary-400 via-cyan-300 to-green-400 rounded-full opacity-60" />
-            {PASSOS.map((passo, i) => (
-              <AnimatedSection key={passo.titulo} delay={i * 200}>
-                <div className="relative text-center group">
-                  <div className="relative mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-primary-500 to-cyan-500 flex items-center justify-center shadow-xl ring-8 ring-navy-800 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                    <passo.icone className="w-9 h-9 text-white" />
-                    <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-white text-navy-800 font-bold flex items-center justify-center shadow">
-                      {i + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold">{passo.titulo}</h3>
-                  <p className="mt-2 text-gray-300">{passo.texto}</p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-          <div className="text-center mt-14">
-            <a
-              href={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl shadow-lg transform hover:scale-105 transition-all duration-300"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Começar pelo passo 1
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* modelo de teste: cada página mostra um visual diferente (1 a 5) */}
+      <ComoFunciona
+        modelo={SERVICOS.findIndex((s) => s.slug === servico.slug) + 1}
+        passos={PASSOS}
+        linkWhatsApp={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
+      />
 
       <section className="bg-gray-50 py-16">
         <div className="container mx-auto px-4 max-w-3xl">
