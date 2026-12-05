@@ -88,26 +88,6 @@ export default function Home() {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Maria Silva",
-      location: "Gleba Palhano",
-      rating: 5,
-      text: "Excelente atendimento e qualidade impecável! O box do meu banheiro ficou perfeito."
-    },
-    {
-      name: "João Santos",
-      location: "Centro",
-      rating: 5,
-      text: "Profissionais muito competentes. Recomendo para quem busca qualidade e bom preço."
-    },
-    {
-      name: "Ana Costa",
-      location: "Lago Parque",
-      rating: 5,
-      text: "Adorei o resultado! A fachada da minha loja ficou linda e moderna."
-    }
-  ];
 
   const schemaOrg = {
     "@context": "https://schema.org",
@@ -342,29 +322,24 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {testimonials.map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
-                >
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-6 leading-relaxed italic text-lg">
-                    "{testimonial.text}"
-                  </p>
-                  <div className="border-t border-gray-200 pt-4">
-                    <p className="font-bold text-navy-800 text-lg">{testimonial.name}</p>
-                    <div className="flex items-center text-sm text-gray-600 mt-1">
-                      <MapPin className="w-4 h-4 mr-1 text-primary-600" />
-                      {testimonial.location}
-                    </div>
-                  </div>
-                </div>
-              ))}
+            {/* Avaliações REAIS: levam ao perfil da empresa no Google (antes eram depoimentos inventados) */}
+            <div className="max-w-xl mx-auto bg-white p-10 rounded-3xl shadow-xl border border-gray-100 text-center">
+              <div className="flex justify-center mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-7 h-7 text-yellow-400 fill-yellow-400" />
+                ))}
+              </div>
+              <p className="text-5xl font-bold text-navy-800 mb-2">4,6</p>
+              <p className="text-lg text-gray-600 mb-8">Mais de 100 avaliações no Google</p>
+              <a
+                href="https://maps.google.com/?cid=1774367414900208342"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                Ver avaliações no Google
+                <ArrowRight className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </section>
