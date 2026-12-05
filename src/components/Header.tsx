@@ -54,9 +54,9 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
               decoding="async"
             />
             <div>
-              <h1 className={`text-2xl font-bold ${isScrolled || currentPage !== 'home' ? 'text-gray-800' : 'text-white text-shadow'}`}>
+              <p className={`text-2xl font-bold ${isScrolled || currentPage !== 'home' ? 'text-gray-800' : 'text-white text-shadow'}`}>
                 Vitral Vidros
-              </h1>
+              </p>
               <p className={`text-xs ${isScrolled || currentPage !== 'home' ? 'text-gray-600' : 'text-gray-100'}`}>
                 Vidraçaria Londrina
               </p>
