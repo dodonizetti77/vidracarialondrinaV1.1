@@ -112,23 +112,20 @@ export default function Home() {
   const schemaOrg = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Vitral Vidros - Vidraçaria Londrina",
+    "name": "Vitral Vidros",
+    "alternateName": ["Vidraçaria Londrina - Vitral Vidros", "Vidraçaria Vitral Plus"],
     "image": "https://i.postimg.cc/4mwnj2XC/LOGO-circle.png",
     "description": "Vidraçaria em Londrina especializada em box para banheiro, espelhos, fachadas de vidro, portas automáticas e guarda-corpo. Mais de 20 anos de experiência.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Av São João, 3496",
+      "streetAddress": "Av. São João, 3496 - Aritana",
       "addressLocality": "Londrina",
       "addressRegion": "PR",
+      "postalCode": "86037-816",
       "addressCountry": "BR"
     },
     "telephone": "+55-43-3339-8958",
     "priceRange": "$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": "150"
-    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",

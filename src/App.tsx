@@ -51,9 +51,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <NeighborhoodSEO />
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
+      <NeighborhoodSEO />
       <Footer />
       <WhatsAppWidget />
 
