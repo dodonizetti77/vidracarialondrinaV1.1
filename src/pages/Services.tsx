@@ -1,5 +1,14 @@
 import { Box, Maximize2, Building2, DoorOpen, Sparkles, Waves, Grid3x3, Film, Hammer, Table, Star, CheckCircle2, Phone, MessageCircle } from 'lucide-react';
 
+// serviços que têm página própria
+const PAGINAS: Record<string, string> = {
+  'Box para Banheiro': '/box-banheiro-londrina',
+  'Espelhos': '/espelhos-londrina',
+  'Fachadas de Vidro': '/fachadas-vidro-londrina',
+  'Vidro Temperado': '/vidro-temperado-londrina',
+  'Guarda-Corpo de Vidro': '/guarda-corpo-vidro-londrina',
+};
+
 export default function Services() {
   const services = [
     {
@@ -251,6 +260,11 @@ export default function Services() {
                   >
                     Solicitar Orçamento
                   </a>
+                  {PAGINAS[service.title] && (
+                    <a href={PAGINAS[service.title]} className="inline-block ml-4 px-6 py-4 font-semibold text-primary-700 hover:underline">
+                      Saiba mais
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

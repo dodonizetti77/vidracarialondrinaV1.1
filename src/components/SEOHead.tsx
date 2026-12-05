@@ -60,9 +60,11 @@ export default function SEOHead({ title, description, keywords, canonical, ogIma
     }
 
     if (schema) {
-      let scriptTag = document.querySelector('script[type="application/ld+json"]');
+      // script próprio da página: não apaga os dados da empresa que estão no index.html
+      let scriptTag = document.getElementById('schema-pagina');
       if (!scriptTag) {
         scriptTag = document.createElement('script');
+        scriptTag.id = 'schema-pagina';
         scriptTag.setAttribute('type', 'application/ld+json');
         document.head.appendChild(scriptTag);
       }

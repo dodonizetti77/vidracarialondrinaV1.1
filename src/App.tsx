@@ -8,11 +8,23 @@ import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
 import NeighborhoodSEO from './components/NeighborhoodSEO';
 import WhatsAppWidget from './components/WhatsAppWidget';
+import ServicoPagina, { servicoDoEndereco } from './pages/ServicoPagina';
 import { ChevronUp } from 'lucide-react';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [showScrollTop, setShowScrollTop] = useState(false);
+  // páginas de serviço têm endereço próprio (ex.: /box-banheiro-londrina)
+  const [servico, setServico] = useState(() => servicoDoEndereco(window.location.pathname));
+
+  useEffect(() => {
+    const aoVoltar = () => {
+      setServico(servicoDoEndereco(window.location.pathname));
+      setCurrentPage('home');
+    };
+    window.addEventListener('popstate', aoVoltar);
+    return () => window.removeEventListener('popstate', aoVoltar);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,7 +36,15 @@ function App() {
   }, []);
 
   const handleNavigate = (page: string) => {
+    if (window.location.pathname !== '/') window.history.pushState(null, '', '/');
+    setServico(undefined);
     setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const abrirServico = (slug: string) => {
+    window.history.pushState(null, '', `/${slug}`);
+    setServico(servicoDoEndereco(slug));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -33,6 +53,7 @@ function App() {
   };
 
   const renderPage = () => {
+    if (servico) return <ServicoPagina servico={servico} onAbrirServico={abrirServico} />;
     switch (currentPage) {
       case 'home':
         return <Home />;
