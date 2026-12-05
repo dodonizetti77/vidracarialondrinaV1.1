@@ -66,6 +66,8 @@ function conteudo(s) {
 <h2>O que fazemos</h2>
 <ul>${s.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
 <p><a href="https://wa.me/${WHATSAPP}?text=${msg}">Pedir orçamento pelo WhatsApp</a> · Orçamento grátis · Parcelamento em até 18x</p>
+<h2>Como funciona</h2>
+<ol><li>Chame no WhatsApp: mande uma foto do local e as medidas aproximadas.</li><li>Medição no local: a gente vai até você e tira a medida certa.</li><li>Orçamento grátis, com parcelamento em até 18x.</li><li>Instalação pela nossa equipe.</li></ol>
 <h2>Perguntas frequentes</h2>
 ${s.perguntas.map(([p, r]) => `<h3>${esc(p)}</h3><p>${esc(r)}</p>`).join('\n')}
 <h2>Outros serviços</h2>
