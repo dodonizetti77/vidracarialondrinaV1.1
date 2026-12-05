@@ -1,186 +1,177 @@
-import { ComponentType } from 'react';
+import { ComponentType, CSSProperties, useEffect, useRef, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import AnimatedSection from './AnimatedSection';
 
-// 5 modelos da seção "Como funciona" para o dono escolher (um por página de serviço).
-// Depois da escolha, fica só o modelo escolhido.
+// "Como funciona" com rolagem: a foto do serviço começa atrás de um vidro embaçado
+// e fica cristalina conforme a pessoa rola; os 4 passos trocam ao lado.
+// Leve: só mexe em opacidade e transform (o desfoque é uma camada fixa que some).
+// Quem pede menos movimento no aparelho vê uma lista simples.
 
 export type Passo = { icone: ComponentType<{ className?: string }>; titulo: string; texto: string };
 
 interface Props {
-  modelo: number;
   passos: Passo[];
+  imagem: string;
+  alt: string;
   linkWhatsApp: string;
 }
 
-function Botao({ link, claro }: { link: string; claro?: boolean }) {
+const pede_menos_movimento = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function BotaoWhatsApp({ link }: { link: string }) {
   return (
-    <div className="text-center mt-14">
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 px-8 py-4 font-bold rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ${
-          claro ? 'bg-white text-navy-800 hover:bg-gray-100' : 'bg-green-600 hover:bg-green-700 text-white'
-        }`}
-      >
-        <MessageCircle className="w-5 h-5" />
-        Começar agora pelo WhatsApp
-      </a>
-    </div>
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy-800 font-semibold shadow-lg hover:bg-cyan-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 transition-colors"
+    >
+      <MessageCircle className="w-5 h-5 text-green-600" />
+      Pedir orçamento pelo WhatsApp
+    </a>
   );
 }
 
-function Titulo({ claro }: { claro?: boolean }) {
+function ListaSimples({ passos, imagem, alt, linkWhatsApp }: Props) {
   return (
-    <>
-      <h2 className={`text-3xl md:text-4xl font-bold text-center mb-3 ${claro ? 'text-white' : 'text-gray-800'}`}>Como funciona</h2>
-      <p className={`text-center mb-14 ${claro ? 'text-gray-300' : 'text-gray-500'}`}>Do primeiro contato até a instalação, em 4 passos</p>
-    </>
-  );
-}
-
-// Modelo 1 — Linha do tempo com ícones redondos (fundo escuro)
-function Modelo1({ passos, linkWhatsApp }: Omit<Props, 'modelo'>) {
-  return (
-    <section className="bg-gradient-to-br from-navy-800 via-navy-700 to-navy-800 text-white py-20">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <Titulo claro />
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="hidden md:block absolute top-10 left-[12%] right-[12%] h-1 bg-gradient-to-r from-primary-400 via-cyan-300 to-green-400 rounded-full opacity-60" />
-          {passos.map((p, i) => (
-            <AnimatedSection key={p.titulo} delay={i * 200}>
-              <div className="relative text-center group">
-                <div className="relative mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-primary-500 to-cyan-500 flex items-center justify-center shadow-xl ring-8 ring-navy-800 transform group-hover:scale-110 transition-all duration-300">
-                  <p.icone className="w-9 h-9 text-white" />
-                  <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-white text-navy-800 font-bold flex items-center justify-center shadow">{i + 1}</span>
+    <section className="bg-navy-800 text-white py-20">
+      <div className="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+        <img src={imagem} alt={alt} className="w-full h-80 object-cover rounded-2xl" loading="lazy" />
+        <div>
+          <h2 className="font-serif text-4xl mb-8">Como funciona</h2>
+          <ol className="space-y-6">
+            {passos.map((p, i) => (
+              <li key={p.titulo} className="flex gap-4">
+                <span className="font-serif text-3xl text-cyan-300 w-8">{i + 1}</span>
+                <div>
+                  <h3 className="text-lg font-semibold">{p.titulo}</h3>
+                  <p className="text-gray-300">{p.texto}</p>
                 </div>
-                <h3 className="mt-6 text-xl font-bold">{p.titulo}</h3>
-                <p className="mt-2 text-gray-300">{p.texto}</p>
-              </div>
-            </AnimatedSection>
-          ))}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <BotaoWhatsApp link={linkWhatsApp} />
+          </div>
         </div>
-        <Botao link={linkWhatsApp} claro />
       </div>
     </section>
   );
 }
 
-// Modelo 2 — Cartões de vidro fosco (efeito "vidro", combina com vidraçaria)
-function Modelo2({ passos, linkWhatsApp }: Omit<Props, 'modelo'>) {
-  return (
-    <section className="relative overflow-hidden py-20 bg-gradient-to-br from-cyan-600 via-primary-600 to-navy-800">
-      <div className="absolute -top-20 -left-20 w-80 h-80 bg-white/20 rounded-full blur-3xl" />
-      <div className="absolute -bottom-24 -right-10 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl" />
-      <div className="relative container mx-auto px-4 max-w-6xl">
-        <Titulo claro />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {passos.map((p, i) => (
-            <AnimatedSection key={p.titulo} delay={i * 150}>
-              <div className="h-full p-7 rounded-3xl bg-white/10 backdrop-blur-md border border-white/30 shadow-2xl text-white hover:bg-white/20 hover:-translate-y-2 transition-all duration-300">
-                <div className="flex items-center justify-between mb-6">
-                  <p.icone className="w-10 h-10" />
-                  <span className="text-5xl font-bold text-white/30">0{i + 1}</span>
-                </div>
-                <h3 className="text-xl font-bold mb-2">{p.titulo}</h3>
-                <p className="text-white/80">{p.texto}</p>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
-        <Botao link={linkWhatsApp} claro />
-      </div>
-    </section>
-  );
-}
+export default function ComoFunciona(props: Props) {
+  const { passos, imagem, alt, linkWhatsApp } = props;
+  const caixa = useRef<HTMLDivElement>(null);
+  const [ativo, setAtivo] = useState(0);
+  const [simples] = useState(pede_menos_movimento);
 
-// Modelo 3 — Linha do tempo vertical, alternando lados
-function Modelo3({ passos, linkWhatsApp }: Omit<Props, 'modelo'>) {
-  return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <Titulo />
-        <div className="relative">
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-green-500 md:-translate-x-1/2" />
-          {passos.map((p, i) => (
-            <AnimatedSection key={p.titulo} delay={i * 150}>
-              <div className={`relative flex items-center mb-12 ${i % 2 ? 'md:flex-row-reverse' : ''}`}>
-                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-4 border-primary-500 flex items-center justify-center shadow-lg z-10">
-                  <p.icone className="w-5 h-5 text-primary-600" />
-                </div>
-                <div className={`ml-20 md:ml-0 md:w-1/2 ${i % 2 ? 'md:pl-14' : 'md:pr-14 md:text-right'}`}>
-                  <span className="text-sm font-semibold text-primary-600">PASSO {i + 1}</span>
-                  <h3 className="text-xl font-bold text-gray-800 mt-1">{p.titulo}</h3>
-                  <p className="text-gray-600 mt-1">{p.texto}</p>
-                </div>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
-        <Botao link={linkWhatsApp} />
-      </div>
-    </section>
-  );
-}
+  useEffect(() => {
+    if (simples) return;
+    let quadro = 0;
+    const atualizar = () => {
+      quadro = 0;
+      const el = caixa.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const percurso = r.height - window.innerHeight;
+      const p = percurso > 0 ? Math.min(1, Math.max(0, -r.top / percurso)) : 0;
+      el.style.setProperty('--p', p.toFixed(4));
+      setAtivo(Math.min(passos.length - 1, Math.floor(p * passos.length)));
+    };
+    const aoRolar = () => {
+      if (!quadro) quadro = requestAnimationFrame(atualizar);
+    };
+    atualizar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    window.addEventListener('resize', aoRolar);
+    return () => {
+      window.removeEventListener('scroll', aoRolar);
+      window.removeEventListener('resize', aoRolar);
+      cancelAnimationFrame(quadro);
+    };
+  }, [simples, passos.length]);
 
-// Modelo 4 — Minimalista elegante: números grandes finos, sem caixas
-function Modelo4({ passos, linkWhatsApp }: Omit<Props, 'modelo'>) {
-  return (
-    <section className="py-24 bg-gray-50">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <Titulo />
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          {passos.map((p, i) => (
-            <AnimatedSection key={p.titulo} delay={i * 150}>
-              <div className="border-t-2 border-gray-300 pt-6 hover:border-primary-500 transition-colors duration-500 group">
-                <span className="block font-serif text-6xl text-gray-300 group-hover:text-primary-500 transition-colors duration-500">{i + 1}</span>
-                <h3 className="mt-4 text-lg font-semibold tracking-wide uppercase text-gray-800">{p.titulo}</h3>
-                <p className="mt-2 text-gray-500 leading-relaxed">{p.texto}</p>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
-        <Botao link={linkWhatsApp} />
-      </div>
-    </section>
-  );
-}
+  if (simples) return <ListaSimples {...props} />;
 
-// Modelo 5 — Cartões brancos com borda colorida e seta entre eles
-function Modelo5({ passos, linkWhatsApp }: Omit<Props, 'modelo'>) {
+  const altura = { height: `${passos.length * 85 + 60}vh`, '--p': 0 } as CSSProperties;
+
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-primary-50">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <Titulo />
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
-          {passos.map((p, i) => (
-            <AnimatedSection key={p.titulo} delay={i * 150} className="relative">
-              <div className="h-full p-[2px] rounded-2xl bg-gradient-to-br from-primary-400 via-cyan-400 to-green-400 hover:shadow-2xl transition-shadow duration-300">
-                <div className="h-full bg-white rounded-2xl p-6 text-center">
-                  <div className="mx-auto w-14 h-14 rounded-xl bg-primary-50 flex items-center justify-center mb-4">
-                    <p.icone className="w-7 h-7 text-primary-600" />
+    <section ref={caixa} className="relative bg-navy-800 text-white" style={altura} aria-label="Como funciona">
+      <div className="sticky top-0 h-screen overflow-hidden pt-24 pb-8">
+        <div className="container mx-auto px-4 max-w-6xl h-full flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
+          {/* Texto e progresso */}
+          <div className="md:w-5/12 order-2 md:order-1">
+            <h2 className="font-serif text-3xl md:text-5xl leading-tight mb-6 md:mb-10">Como funciona</h2>
+
+            <div className="flex gap-6">
+              <div className="relative w-[3px] rounded-full bg-white/15" aria-hidden="true">
+                <div
+                  className="absolute inset-x-0 top-0 rounded-full bg-gradient-to-b from-cyan-300 to-green-400"
+                  style={{ height: 'calc(var(--p) * 100%)' }}
+                />
+              </div>
+
+              <div className="relative flex-1 min-h-[11rem]">
+                {passos.map((p, i) => (
+                  <div
+                    key={p.titulo}
+                    className="absolute inset-0 transition-all duration-500 ease-out"
+                    style={{
+                      opacity: i === ativo ? 1 : 0,
+                      transform: `translateY(${i === ativo ? 0 : i < ativo ? -16 : 16}px)`,
+                    }}
+                    aria-hidden={i !== ativo}
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-serif text-6xl md:text-7xl text-cyan-300 leading-none">{i + 1}</span>
+                      <span className="text-white/50 text-sm">de {passos.length}</span>
+                    </div>
+                    <h3 className="mt-3 text-2xl md:text-3xl font-semibold">{p.titulo}</h3>
+                    <p className="mt-2 text-gray-300 text-lg max-w-sm">{p.texto}</p>
                   </div>
-                  <span className="text-xs font-bold text-primary-600 tracking-widest">PASSO {i + 1}</span>
-                  <h3 className="text-lg font-bold text-gray-800 mt-1">{p.titulo}</h3>
-                  <p className="text-gray-600 mt-2 text-sm">{p.texto}</p>
-                </div>
+                ))}
               </div>
-              {i < passos.length - 1 && (
-                <span className="hidden md:flex absolute top-1/2 -right-5 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white shadow items-center justify-center text-primary-600 font-bold">→</span>
-              )}
-            </AnimatedSection>
-          ))}
+            </div>
+
+            <div className="mt-6 md:mt-10">
+              <BotaoWhatsApp link={linkWhatsApp} />
+            </div>
+          </div>
+
+          {/* Foto atrás do vidro */}
+          <div className="md:w-7/12 order-1 md:order-2 h-[38vh] md:h-[70vh] relative rounded-[2rem] overflow-hidden shadow-2xl ring-1 ring-white/20">
+            <img
+              src={imagem}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover will-change-transform"
+              style={{ transform: 'scale(calc(1.18 - var(--p) * 0.18))' }}
+            />
+            {/* vidro embaçado: mesma foto desfocada por cima, que some com a rolagem */}
+            <img
+              src={imagem}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover blur-xl scale-110"
+              style={{ opacity: 'calc(1 - var(--p) * 1.6)' }}
+            />
+            <div
+              className="absolute inset-0 bg-white/25"
+              style={{ opacity: 'calc(1 - var(--p) * 1.6)' }}
+              aria-hidden="true"
+            />
+            {/* reflexo do vidro passando */}
+            <div
+              className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-[-20deg] pointer-events-none"
+              style={{ transform: 'translateX(calc(var(--p) * 400%)) skewX(-20deg)' }}
+              aria-hidden="true"
+            />
+          </div>
         </div>
-        <Botao link={linkWhatsApp} />
       </div>
     </section>
   );
-}
-
-const MODELOS = [Modelo1, Modelo2, Modelo3, Modelo4, Modelo5];
-
-export default function ComoFunciona({ modelo, passos, linkWhatsApp }: Props) {
-  const Escolhido = MODELOS[(modelo - 1 + MODELOS.length) % MODELOS.length] || Modelo1;
-  return <Escolhido passos={passos} linkWhatsApp={linkWhatsApp} />;
 }

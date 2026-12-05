@@ -15,6 +15,26 @@ export default function VideoPlayer({ position = 'fixed' }: VideoPlayerProps) {
   const [isMuted, setIsMuted] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // só carrega o YouTube quando o vídeo aparece na tela (antes carregava 2 players logo de cara,
+  // mesmo o que fica escondido no celular/computador). Até lá mostra a capa do vídeo, bem leve.
+  const caixa = useRef<HTMLDivElement>(null);
+  const [naTela, setNaTela] = useState(false);
+
+  useEffect(() => {
+    const el = caixa.current;
+    if (!el || naTela) return;
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNaTela(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [naTela]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -37,14 +57,23 @@ export default function VideoPlayer({ position = 'fixed' }: VideoPlayerProps) {
     return (
       <div className="w-full mx-auto">
         <div className="relative bg-navy-900 rounded-lg shadow-xl overflow-hidden">
-          <div className="relative aspect-[9/16] bg-black">
-            {isLoading && (
+          <div ref={caixa} className="relative aspect-[9/16] bg-black">
+            {naTela && isLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-navy-900">
                 <div className="animate-spin rounded-full h-8 w-8 border-3 border-primary-400 border-t-transparent"></div>
               </div>
             )}
 
-            <iframe
+            {!naTela && (
+              <img
+                src={`https://i.ytimg.com/vi/${videos[currentVideoIndex]}/hqdefault.jpg`}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {naTela && (<iframe
               ref={iframeRef}
               key={currentVideoIndex}
               src={`https://www.youtube.com/embed/${videos[currentVideoIndex]}?autoplay=1&mute=1&loop=1&playlist=${videos[currentVideoIndex]}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
@@ -53,7 +82,7 @@ export default function VideoPlayer({ position = 'fixed' }: VideoPlayerProps) {
               allowFullScreen
               onLoad={handleLoad}
               style={{ border: 'none' }}
-            />
+            />)}
           </div>
 
           <div className="absolute bottom-3 left-3 flex space-x-1 z-20">
@@ -85,14 +114,23 @@ export default function VideoPlayer({ position = 'fixed' }: VideoPlayerProps) {
           </p>
         </div>
 
-        <div className="relative pt-14 aspect-[9/16] bg-black">
-          {isLoading && (
+        <div ref={caixa} className="relative pt-14 aspect-[9/16] bg-black">
+          {naTela && isLoading && (
             <div className="absolute inset-0 flex items-center justify-center bg-navy-900">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary-400 border-t-transparent"></div>
             </div>
           )}
 
-          <iframe
+          {!naTela && (
+              <img
+                src={`https://i.ytimg.com/vi/${videos[currentVideoIndex]}/hqdefault.jpg`}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {naTela && (<iframe
             ref={iframeRef}
             key={currentVideoIndex}
             src={`https://www.youtube.com/embed/${videos[currentVideoIndex]}?autoplay=1&mute=${isMuted ? 1 : 0}&loop=1&playlist=${videos[currentVideoIndex]}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
@@ -101,7 +139,7 @@ export default function VideoPlayer({ position = 'fixed' }: VideoPlayerProps) {
             allowFullScreen
             onLoad={handleLoad}
             style={{ border: 'none' }}
-          />
+          />)}
         </div>
 
         <button

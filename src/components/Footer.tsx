@@ -176,6 +176,8 @@ export default function Footer() {
               <img
                 src="https://i.postimg.cc/B6TqkhWp/logo-rexweb.png"
                 alt="RexWeb Logo"
+                loading="lazy"
+                decoding="async"
                 className="h-8 w-auto transition-transform duration-300 group-hover:scale-110"
               />
             </a>

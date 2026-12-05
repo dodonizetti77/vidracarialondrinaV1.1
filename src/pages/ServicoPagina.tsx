@@ -112,9 +112,9 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         </div>
       </section>
 
-      {/* modelo de teste: cada página mostra um visual diferente (1 a 5) */}
       <ComoFunciona
-        modelo={SERVICOS.findIndex((s) => s.slug === servico.slug) + 1}
+        imagem={servico.imagem}
+        alt={`${servico.nome} em Londrina - Vitral Vidros`}
         passos={PASSOS}
         linkWhatsApp={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
       />
