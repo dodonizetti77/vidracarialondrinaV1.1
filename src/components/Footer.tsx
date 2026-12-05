@@ -1,33 +1,6 @@
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, MessageCircle, Star } from 'lucide-react';
 
 export default function Footer() {
-  const googleReviews = [
-    {
-      name: "Maria Silva",
-      rating: 5,
-      comment: "Excelente atendimento! O box do meu banheiro ficou perfeito. Recomendo muito!",
-      date: "Há 2 semanas"
-    },
-    {
-      name: "João Santos",
-      rating: 5,
-      comment: "Profissionais muito competentes. Instalaram espelhos na minha casa com muita qualidade.",
-      date: "Há 1 mês"
-    },
-    {
-      name: "Ana Paula",
-      rating: 5,
-      comment: "Melhor vidraçaria de Londrina! Preço justo e trabalho impecável.",
-      date: "Há 3 semanas"
-    },
-    {
-      name: "Carlos Eduardo",
-      rating: 5,
-      comment: "Fachada de vidro ficou linda! Equipe pontual e muito cuidadosa.",
-      date: "Há 1 semana"
-    }
-  ];
-
   return (
     <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white" role="contentinfo">
       <div className="container mx-auto px-4 py-16">
@@ -154,32 +127,19 @@ export default function Footer() {
 
         <div className="border-t border-gray-700 pt-8">
           <h4 className="text-lg font-bold mb-6 text-center text-cyan-400">Avaliações Google</h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {googleReviews.map((review, index) => (
-              <div
-                key={index}
-                className="bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-all duration-300 transform hover:scale-105 shadow-lg"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <h5 className="font-semibold text-sm">{review.name}</h5>
-                  <div className="flex">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-xs text-gray-300 mb-2">{review.comment}</p>
-                <p className="text-xs text-gray-500">{review.date}</p>
-              </div>
-            ))}
-          </div>
+          {/* Nota REAL do Google (antes: 4 avaliações inventadas e nota 4.8) */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center space-x-2 bg-gray-800 px-6 py-3 rounded-full">
+            <a
+              href="https://maps.google.com/?cid=1774367414900208342"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full transition-colors"
+            >
               <Star className="w-5 h-5 text-yellow-400 fill-current" />
-              <span className="font-bold text-lg">4.8</span>
-              <span className="text-gray-400">/ 5.0</span>
-              <span className="text-gray-400 ml-2">(150+ avaliações)</span>
-            </div>
+              <span className="font-bold text-lg">4,6</span>
+              <span className="text-gray-400">/ 5</span>
+              <span className="text-gray-400 ml-2">(mais de 100 avaliações) · Ver no Google</span>
+            </a>
           </div>
         </div>
 
@@ -188,7 +148,7 @@ export default function Footer() {
             <h4 className="text-lg font-bold mb-4 text-center text-cyan-400">Nossa Localização</h4>
             <div className="rounded-xl overflow-hidden shadow-2xl">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.0765!2d-51.1669!3d-23.3171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ecd0e0c0c0c0c1%3A0x0!2sAv.%20S%C3%A3o%20Jo%C3%A3o%2C%203496%20-%20Londrina%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                src="https://maps.google.com/maps?q=-23.3208999,-51.1176164&z=17&output=embed"
                 width="100%"
                 height="350"
                 style={{ border: 0 }}
