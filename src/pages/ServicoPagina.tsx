@@ -3,6 +3,7 @@ import ComoFunciona from '../components/ComoFunciona';
 import type { Passo, Efeito } from '../components/ComoFunciona';
 import SEOHead from '../components/SEOHead';
 import servicos from '../servicos.json';
+import { otimizada } from '../imagem';
 
 const SITE = 'https://www.vidracarialondrina.com.br';
 const WHATSAPP = '5543999227490';
@@ -20,7 +21,8 @@ export type Servico = {
   efeito?: Efeito;
 };
 
-export const SERVICOS = servicos as Servico[];
+// imagem otimizada para a tela (o JSON guarda o link original, usado no compartilhamento)
+export const SERVICOS = (servicos as Servico[]).map((s) => ({ ...s, imagem: otimizada(s.imagem, 1200) }));
 
 // Passo a passo do atendimento (igual para todos os serviços)
 const PASSOS: Passo[] = [

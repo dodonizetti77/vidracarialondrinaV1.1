@@ -77,5 +77,23 @@
         }
       ]
     }
-  ]
+  ],
+  "images": {
+    "sizes": [
+      640,
+      828,
+      1080,
+      1200
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "i.postimg.cc"
+      }
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400
+  }
 }

@@ -1,3 +1,4 @@
+import { otimizada } from '../imagem';
 import { useState } from 'react';
 import { Camera, ZoomIn } from 'lucide-react';
 
@@ -98,7 +99,7 @@ export default function Portfolio() {
             >
               <div className="relative h-80 overflow-hidden">
                 <img
-                  src={project.image}
+                  src={otimizada(project.image, 828)}
                   alt={project.title}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                   loading="lazy"

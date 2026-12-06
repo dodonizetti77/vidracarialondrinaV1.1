@@ -1,3 +1,4 @@
+import { otimizada } from '../imagem';
 import { Shield, Award, Users, Clock, Phone, MapPin, Star, CheckCircle2, TrendingUp, Sparkles, ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import AnimatedSection from '../components/AnimatedSection';
@@ -6,25 +7,25 @@ import VideoPlayer from '../components/VideoPlayer';
 
 type Slide = { src: string; posicao: string };
 
-// Foto do card; com "slides", troca sozinha a cada 4 s com uma passagem suave.
+// Foto do card; com "slides", troca sozinha a cada 3 s com uma passagem suave.
 function CardImagem({ imagem, titulo, slides }: { imagem: string; titulo: string; slides?: Slide[] }) {
   const [atual, setAtual] = useState(0);
   useEffect(() => {
     if (!slides || slides.length < 2) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setAtual((i) => (i + 1) % slides.length), 4000);
+    const t = setInterval(() => setAtual((i) => (i + 1) % slides.length), 3000);
     return () => clearInterval(t);
   }, [slides]);
 
   if (!slides || slides.length < 2) {
-    return <img src={imagem} alt={titulo} className="w-full h-full object-cover" loading="lazy" />;
+    return <img src={otimizada(imagem, 828)} alt={titulo} className="w-full h-full object-cover" loading="lazy" />;
   }
   return (
     <>
       {slides.map((sl, i) => (
         <img
           key={sl.src}
-          src={sl.src}
+          src={otimizada(sl.src, 828)}
           alt={i === 0 ? titulo : ''}
           aria-hidden={i !== 0}
           loading="lazy"

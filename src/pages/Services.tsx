@@ -1,3 +1,4 @@
+import { otimizada } from '../imagem';
 import { Box, Maximize2, Building2, DoorOpen, Sparkles, Waves, Grid3x3, Film, Hammer, Table, Star, CheckCircle2, Phone, MessageCircle } from 'lucide-react';
 
 // serviços que têm página própria
@@ -225,7 +226,7 @@ export default function Services() {
                 <div className="lg:w-1/2">
                   <div className="relative rounded-3xl overflow-hidden shadow-2xl group transform hover:-translate-y-2 transition-all duration-500">
                     <img
-                      src={service.image}
+                      src={otimizada(service.image)}
                       alt={service.title}
                       className="w-full h-96 object-cover transform group-hover:scale-110 transition-transform duration-700"
                       loading="lazy"
