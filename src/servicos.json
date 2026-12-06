@@ -15,10 +15,20 @@
       "Medição e instalação profissional"
     ],
     "perguntas": [
-      ["O box é feito sob medida?", "Sim. A medida é tirada no local e o vidro temperado é cortado para o seu banheiro."],
-      ["Quais modelos de box vocês fazem?", "Box de abrir, de correr e sanfonado, com acabamento cromado, preto, bronze ou branco."],
-      ["Como peço um orçamento de box em Londrina?", "Chame no WhatsApp com a medida aproximada ou uma foto do banheiro. O orçamento é grátis e dá para parcelar em até 18x."]
-    ]
+      [
+        "O box é feito sob medida?",
+        "Sim. A medida é tirada no local e o vidro temperado é cortado para o seu banheiro."
+      ],
+      [
+        "Quais modelos de box vocês fazem?",
+        "Box de abrir, de correr e sanfonado, com acabamento cromado, preto, bronze ou branco."
+      ],
+      [
+        "Como peço um orçamento de box em Londrina?",
+        "Chame no WhatsApp com a medida aproximada ou uma foto do banheiro. O orçamento é grátis e dá para parcelar em até 18x."
+      ]
+    ],
+    "efeito": "vapor"
   },
   {
     "slug": "espelhos-londrina",
@@ -36,10 +46,20 @@
       "Colagem e fixação segura"
     ],
     "perguntas": [
-      ["Vocês fazem espelho em qualquer tamanho?", "Sim. O espelho é cortado sob medida para a parede ou o móvel."],
-      ["Quais acabamentos de espelho existem?", "Bisotê, lapidação e as cores incolor, bronze e fumê."],
-      ["Vocês instalam o espelho?", "Sim. Fazemos a colagem e a fixação no local."]
-    ]
+      [
+        "Vocês fazem espelho em qualquer tamanho?",
+        "Sim. O espelho é cortado sob medida para a parede ou o móvel."
+      ],
+      [
+        "Quais acabamentos de espelho existem?",
+        "Bisotê, lapidação e as cores incolor, bronze e fumê."
+      ],
+      [
+        "Vocês instalam o espelho?",
+        "Sim. Fazemos a colagem e a fixação no local."
+      ]
+    ],
+    "efeito": "espelho"
   },
   {
     "slug": "guarda-corpo-vidro-londrina",
@@ -57,10 +77,20 @@
       "Medição e instalação profissional"
     ],
     "perguntas": [
-      ["Qual vidro é usado no guarda-corpo?", "Vidro temperado de 10mm ou 12mm, conforme o projeto."],
-      ["Fazem guarda-corpo para escada?", "Sim, para escadas, sacadas e mezaninos."],
-      ["Como funciona o orçamento?", "Chame no WhatsApp com fotos e medidas aproximadas. A medida final é tirada no local."]
-    ]
+      [
+        "Qual vidro é usado no guarda-corpo?",
+        "Vidro temperado de 10mm ou 12mm, conforme o projeto."
+      ],
+      [
+        "Fazem guarda-corpo para escada?",
+        "Sim, para escadas, sacadas e mezaninos."
+      ],
+      [
+        "Como funciona o orçamento?",
+        "Chame no WhatsApp com fotos e medidas aproximadas. A medida final é tirada no local."
+      ]
+    ],
+    "efeito": "guarda-corpo"
   },
   {
     "slug": "fachadas-vidro-londrina",
@@ -78,10 +108,20 @@
       "Para comércio e residência"
     ],
     "perguntas": [
-      ["Fazem fachada para loja?", "Sim, para lojas, escritórios e também residências."],
-      ["Qual vidro é usado na fachada?", "Vidro temperado ou laminado, conforme o projeto."],
-      ["Como começo o projeto?", "Chame no WhatsApp com fotos do local. Depois agendamos a medição."]
-    ]
+      [
+        "Fazem fachada para loja?",
+        "Sim, para lojas, escritórios e também residências."
+      ],
+      [
+        "Qual vidro é usado na fachada?",
+        "Vidro temperado ou laminado, conforme o projeto."
+      ],
+      [
+        "Como começo o projeto?",
+        "Chame no WhatsApp com fotos do local. Depois agendamos a medição."
+      ]
+    ],
+    "efeito": "fachada"
   },
   {
     "slug": "vidro-temperado-londrina",
@@ -99,9 +139,19 @@
       "Para portas, janelas, tampos, box e fachadas"
     ],
     "perguntas": [
-      ["Quais espessuras de vidro temperado vocês têm?", "De 6mm a 19mm, conforme o uso."],
-      ["Quais cores existem?", "Incolor, fumê, bronze e verde."],
-      ["O vidro temperado é cortado sob medida?", "Sim. Ele é feito na medida certa para o seu projeto."]
-    ]
+      [
+        "Quais espessuras de vidro temperado vocês têm?",
+        "De 6mm a 19mm, conforme o uso."
+      ],
+      [
+        "Quais cores existem?",
+        "Incolor, fumê, bronze e verde."
+      ],
+      [
+        "O vidro temperado é cortado sob medida?",
+        "Sim. Ele é feito na medida certa para o seu projeto."
+      ]
+    ],
+    "efeito": "tempera"
   }
 ]

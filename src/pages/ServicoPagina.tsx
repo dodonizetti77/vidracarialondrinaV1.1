@@ -1,6 +1,6 @@
 import { CheckCircle2, MessageCircle, Ruler, FileText, Wrench } from 'lucide-react';
 import ComoFunciona from '../components/ComoFunciona';
-import type { Passo } from '../components/ComoFunciona';
+import type { Passo, Efeito } from '../components/ComoFunciona';
 import SEOHead from '../components/SEOHead';
 import servicos from '../servicos.json';
 
@@ -17,6 +17,7 @@ export type Servico = {
   imagem: string;
   itens: string[];
   perguntas: string[][];
+  efeito?: Efeito;
 };
 
 export const SERVICOS = servicos as Servico[];
@@ -113,6 +114,7 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
       </section>
 
       <ComoFunciona
+        efeito={servico.efeito}
         imagem={servico.imagem}
         alt={`${servico.nome} em Londrina - Vitral Vidros`}
         passos={PASSOS}

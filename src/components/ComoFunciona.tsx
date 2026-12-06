@@ -8,7 +8,10 @@ import { MessageCircle } from 'lucide-react';
 
 export type Passo = { icone: ComponentType<{ className?: string }>; titulo: string; texto: string };
 
+export type Efeito = 'vapor' | 'espelho' | 'guarda-corpo' | 'fachada' | 'tempera';
+
 interface Props {
+  efeito?: Efeito;
   passos: Passo[];
   imagem: string;
   alt: string;
@@ -59,8 +62,119 @@ function ListaSimples({ passos, imagem, alt, linkWhatsApp }: Props) {
   );
 }
 
+// Reflexo de luz passando (usado em vários efeitos)
+function Reflexo() {
+  return (
+    <div
+      className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none"
+      style={{ transform: 'translateX(calc(var(--p) * 400%)) skewX(-20deg)' }}
+      aria-hidden="true"
+    />
+  );
+}
+
+function FotoBase({ imagem, alt }: { imagem: string; alt: string }) {
+  return (
+    <img
+      src={imagem}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className="absolute inset-0 w-full h-full object-cover will-change-transform"
+      style={{ transform: 'scale(calc(1.18 - var(--p) * 0.18))' }}
+    />
+  );
+}
+
+function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: string }) {
+  // Box: vapor no vidro que vai sumindo
+  if (efeito === 'vapor') {
+    return (
+      <>
+        <FotoBase imagem={imagem} alt={alt} />
+        <img src={imagem} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover blur-xl scale-110"
+          style={{ opacity: 'calc(1 - var(--p) * 1.6)' }} />
+        <div className="absolute inset-0 bg-white/25" style={{ opacity: 'calc(1 - var(--p) * 1.6)' }} aria-hidden="true" />
+        <Reflexo />
+      </>
+    );
+  }
+
+  // Espelhos: começa espelhada; uma linha prateada atravessa e revela a imagem real
+  if (efeito === 'espelho') {
+    return (
+      <>
+        <FotoBase imagem={imagem} alt={alt} />
+        <div className="absolute inset-0" style={{ clipPath: 'inset(0 0 0 calc(var(--p) * 100%))' }} aria-hidden="true">
+          <img src={imagem} alt="" loading="lazy" decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ transform: 'scaleX(-1) scale(calc(1.18 - var(--p) * 0.18))' }} />
+          <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-slate-200/10 to-white/25" />
+        </div>
+        <div className="absolute inset-y-0 w-[3px] bg-gradient-to-b from-white via-slate-300 to-white shadow-[0_0_24px_6px_rgba(255,255,255,0.6)]"
+          style={{ left: 'calc(var(--p) * 100%)', opacity: 'calc((1 - var(--p)) * 6)' }} aria-hidden="true" />
+      </>
+    );
+  }
+
+  // Guarda-corpo: câmera "caminha" pela varanda, passa para a vista de lado e termina na foto da Vitral
+  // (fotos do Pexels, uso livre)
+  if (efeito === 'guarda-corpo') {
+    const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+    return (
+      <>
+        <img src={pexels(6933770)} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{ transformOrigin: '62% 52%', transform: 'scale(calc(1 + var(--p) * 2.2))', opacity: 'calc(1 - (var(--p) - 0.3) * 7)' }} />
+        <img src={pexels(39053287)} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{ transform: 'scale(1.25) translateX(calc((var(--p) - 0.3) * -14%))', opacity: 'calc(min((var(--p) - 0.28) * 7, (0.72 - var(--p)) * 7))' }} />
+        <img src={imagem} alt={alt} loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{ transform: 'scale(calc(1.2 - max(0, var(--p) - 0.68) * 0.6))', opacity: 'calc((var(--p) - 0.66) * 7)' }} />
+        <Reflexo />
+      </>
+    );
+  }
+
+  // Fachadas: grade de vidros espelhados que clareiam em diagonal
+  if (efeito === 'fachada') {
+    const colunas = 4;
+    const linhas = 3;
+    return (
+      <>
+        <FotoBase imagem={imagem} alt={alt} />
+        <div className="absolute inset-0 grid grid-cols-4 grid-rows-3" aria-hidden="true">
+          {Array.from({ length: colunas * linhas }, (_, k) => {
+            const atraso = (((k % colunas) + Math.floor(k / colunas)) / (colunas + linhas - 2)) * 0.7;
+            return (
+              <div key={k}
+                className="border border-white/25 bg-gradient-to-br from-navy-700/90 via-cyan-700/60 to-sky-300/50"
+                style={{ opacity: `calc(1 - (var(--p) - ${atraso.toFixed(3)}) * 5)` }} />
+            );
+          })}
+        </div>
+        <Reflexo />
+      </>
+    );
+  }
+
+  // Vidro temperado: sai do forno avermelhado, esfria para azul e fica cristalino
+  return (
+    <>
+      <FotoBase imagem={imagem} alt={alt} />
+      <div className="absolute inset-0 bg-gradient-to-t from-red-600/80 via-orange-500/60 to-amber-300/40 mix-blend-multiply"
+        style={{ opacity: 'calc(1 - var(--p) * 2.2)' }} aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/50 to-sky-200/30"
+        style={{ opacity: 'calc(min(var(--p) * 3, (1 - var(--p)) * 2.5) * 0.7)' }} aria-hidden="true" />
+      <Reflexo />
+    </>
+  );
+}
+
 export default function ComoFunciona(props: Props) {
-  const { passos, imagem, alt, linkWhatsApp } = props;
+  const { efeito = 'vapor', passos, imagem, alt, linkWhatsApp } = props;
   const caixa = useRef<HTMLDivElement>(null);
   const [ativo, setAtivo] = useState(0);
   const [simples] = useState(pede_menos_movimento);
@@ -140,35 +254,7 @@ export default function ComoFunciona(props: Props) {
 
           {/* Foto atrás do vidro */}
           <div className="md:w-7/12 order-1 md:order-2 h-[38vh] md:h-[70vh] relative rounded-[2rem] overflow-hidden shadow-2xl ring-1 ring-white/20">
-            <img
-              src={imagem}
-              alt={alt}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover will-change-transform"
-              style={{ transform: 'scale(calc(1.18 - var(--p) * 0.18))' }}
-            />
-            {/* vidro embaçado: mesma foto desfocada por cima, que some com a rolagem */}
-            <img
-              src={imagem}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover blur-xl scale-110"
-              style={{ opacity: 'calc(1 - var(--p) * 1.6)' }}
-            />
-            <div
-              className="absolute inset-0 bg-white/25"
-              style={{ opacity: 'calc(1 - var(--p) * 1.6)' }}
-              aria-hidden="true"
-            />
-            {/* reflexo do vidro passando */}
-            <div
-              className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-[-20deg] pointer-events-none"
-              style={{ transform: 'translateX(calc(var(--p) * 400%)) skewX(-20deg)' }}
-              aria-hidden="true"
-            />
+            <Visual efeito={efeito} imagem={imagem} alt={alt} />
           </div>
         </div>
       </div>
