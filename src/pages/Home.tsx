@@ -27,7 +27,7 @@ export default function Home() {
     {
       title: "Espelhos Sob Medida",
       description: "Espelhos convencionais e decorativos com lapidação e bisotê",
-      image: "https://i.postimg.cc/sMX1zP2C/servicos-espelho.png",
+      image: "https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=800",
       features: ["Espessuras variadas", "Acabamento bisotê", "Instalação segura"],
       link: "#orcamento"
     },
