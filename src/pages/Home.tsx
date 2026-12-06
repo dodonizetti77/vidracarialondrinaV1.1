@@ -20,7 +20,7 @@ export default function Home() {
     {
       title: "Box para Banheiro",
       description: "Box de vidro temperado 8mm com acabamento premium e instalação profissional",
-      image: "https://i.postimg.cc/dv4GjNCf/Box-para-Banheiro.jpg",
+      image: "https://images.pexels.com/photos/7546284/pexels-photo-7546284.jpeg?auto=compress&cs=tinysrgb&w=800",
       features: ["Vidro temperado 8mm", "Perfis em alumínio premium", "Garantia de 5 anos"],
       link: "#orcamento"
     },
@@ -48,7 +48,7 @@ export default function Home() {
     {
       title: "Fachadas de Vidro",
       description: "Fachadas comerciais em vidro temperado e laminado",
-      image: "https://i.postimg.cc/mR87yp9q/Fachadas-de-Vidro.jpg",
+      image: "https://images.pexels.com/photos/26238613/pexels-photo-26238613.jpeg?auto=compress&cs=tinysrgb&w=800",
       features: ["Estrutura em alumínio", "Vidros de segurança", "Projeto completo"],
       link: "#orcamento"
     },
