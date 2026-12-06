@@ -86,6 +86,70 @@ function FotoBase({ imagem, alt }: { imagem: string; alt: string }) {
   );
 }
 
+// Vídeo controlado pela rolagem: o tempo do vídeo acompanha o --p da seção.
+// Rolar para cima volta o vídeo. Sem som, não toca sozinho; só carrega quando a seção chega perto.
+function VideoRolagem({ src, ate }: { src: string; ate: number }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [carregar, setCarregar] = useState(false);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setCarregar(true);
+        obs.disconnect();
+      }
+    }, { rootMargin: '600px' });
+    obs.observe(v);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v || !carregar) return;
+    let quadro = 0;
+    const secao = v.closest('section') as HTMLElement | null;
+    const passo = () => {
+      quadro = 0;
+      if (!secao || !v.duration || v.seeking) return;
+      const p = parseFloat(secao.style.getPropertyValue('--p')) || 0;
+      const alvo = Math.min(1, p / ate) * (v.duration - 0.05);
+      if (Math.abs(v.currentTime - alvo) > 0.03) v.currentTime = alvo;
+    };
+    const aoRolar = () => {
+      if (!quadro) quadro = requestAnimationFrame(passo);
+    };
+    // iPhone só mostra os quadros depois de um play; toca e pausa na hora (sem som)
+    const destravar = () => {
+      v.play().then(() => v.pause()).catch(() => undefined);
+      passo();
+    };
+    v.addEventListener('loadedmetadata', destravar);
+    v.addEventListener('seeked', aoRolar);
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => {
+      v.removeEventListener('loadedmetadata', destravar);
+      v.removeEventListener('seeked', aoRolar);
+      window.removeEventListener('scroll', aoRolar);
+      cancelAnimationFrame(quadro);
+    };
+  }, [carregar, ate]);
+
+  return (
+    <video
+      ref={video}
+      src={carregar ? src : undefined}
+      muted
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full object-cover"
+      style={{ transform: 'scale(1.05)' }}
+    />
+  );
+}
+
 function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: string }) {
   // Box: vapor no vidro que vai sumindo
   if (efeito === 'vapor') {
@@ -101,30 +165,17 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
     );
   }
 
-  // Espelhos: a câmera anda até o espelho de borda iluminada (leve 3D), "entra" nele
-  // e o reflexo se abre mostrando a foto da Vitral. Foto do banheiro: Pexels (uso livre).
-  // O centro do espelho na foto fica em 27% x 31%; object-position prende esse ponto no mesmo lugar da tela.
+  // Espelhos: vídeo que anda com a rolagem (e volta ao rolar para cima): entrando no banheiro
+  // até o espelho; no fim aparece a foto da Vitral. Vídeo: Pexels (uso livre).
   if (efeito === 'espelho') {
-    const banheiro = 'https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=1400';
-    const ponto = '27% 31%';
-    const abre = 'max(0, var(--p) - 0.35)';
     return (
-      <div className="absolute inset-0" style={{ perspective: '900px' }}>
-        <img src={banheiro} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="absolute inset-0 w-full h-full object-cover will-change-transform"
-          style={{
-            objectPosition: ponto,
-            transformOrigin: ponto,
-            transform: 'rotateY(calc((1 - min(1, var(--p) * 2)) * 12deg)) scale(calc(1 + min(var(--p), 0.75) * 4.5))',
-          }} />
+      <>
+        <VideoRolagem src="https://videos.pexels.com/video-files/8403602/8403602-sd_960_540_30fps.mp4" ate={0.75} />
         <img src={imagem} alt={alt} loading="lazy" decoding="async"
           className="absolute inset-0 w-full h-full object-cover will-change-transform"
-          style={{
-            clipPath: `ellipse(calc(${abre} * 220%) calc(${abre} * 270%) at ${ponto})`,
-            transform: 'scale(calc(1.35 - max(0, var(--p) - 0.35) * 0.55))',
-          }} />
+          style={{ transform: 'scale(calc(1.2 - max(0, var(--p) - 0.72) * 0.7))', opacity: 'calc((var(--p) - 0.72) * 7)' }} />
         <Reflexo />
-      </div>
+      </>
     );
   }
 
