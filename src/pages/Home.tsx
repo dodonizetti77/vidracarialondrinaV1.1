@@ -20,7 +20,7 @@ export default function Home() {
     {
       title: "Box para Banheiro",
       description: "Box de vidro temperado 8mm com acabamento premium e instalação profissional",
-      image: "https://i.postimg.cc/fJ5k1qMT/servicos-box-para-banheiro.png",
+      image: "https://i.postimg.cc/MpJRMg4R/servicos-box-para-banheiro.png",
       features: ["Vidro temperado 8mm", "Perfis em alumínio premium", "Garantia de 5 anos"],
       link: "#orcamento"
     },
@@ -35,28 +35,28 @@ export default function Home() {
     {
       title: "Janelas de Vidro",
       description: "Janelas de vidro temperado para residências e empresas",
-      image: "https://i.postimg.cc/rDmzTGpL/Vidracaria-Londrina-janelas.png",
+      image: "https://i.postimg.cc/y8hRFv4W/Vidracaria-Londrina-janelas.png",
       features: ["Vidro temperado", "Perfis modernos", "Isolamento térmico"],
       link: "#orcamento"
     },
     {
       title: "Guarda-Corpo",
       description: "Guarda-corpo em vidro temperado para sacadas, escadas e mezaninos",
-      image: "https://i.postimg.cc/Bj6t35v0/servicos-guarda-corpo.png",
+      image: "https://i.postimg.cc/9QP9GJ5r/servicos-guarda-corpo.png",
       features: ["Segurança certificada", "Vidro laminado", "Instalação especializada"],
       link: "#orcamento"
     },
     {
       title: "Fachadas de Vidro",
       description: "Fachadas comerciais em vidro temperado e laminado",
-      image: "https://i.postimg.cc/F7G1wChh/pele-de-vidro-vidracaria-londrina.png",
+      image: "https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png",
       features: ["Estrutura em alumínio", "Vidros de segurança", "Projeto completo"],
       link: "#orcamento"
     },
     {
       title: "Escadas de Vidro",
       description: "Escadas e degraus em vidro temperado para ambientes sofisticados",
-      image: "https://i.postimg.cc/F7G1wChN/escada-de-vidro-Vidracaria-Londrina.png",
+      image: "https://i.postimg.cc/cLGYgPjg/escada-de-vidro-Vidracaria-Londrina.png",
       features: ["Vidro temperado", "Design exclusivo", "Estrutura reforçada"],
       link: "#orcamento"
     }

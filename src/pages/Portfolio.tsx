@@ -18,37 +18,37 @@ export default function Portfolio() {
       category: 'box',
       title: 'Box de Banheiro Premium',
       description: 'Box de vidro temperado com perfil cromado',
-      image: 'https://i.postimg.cc/fJ5k1qMT/servicos-box-para-banheiro.png'
+      image: 'https://i.postimg.cc/MpJRMg4R/servicos-box-para-banheiro.png'
     },
     {
       category: 'mirrors',
       title: 'Espelho Decorativo',
       description: 'Espelho com lapidação e bisotê',
-      image: 'https://i.postimg.cc/sMX1zP2C/servicos-espelho.png'
+      image: 'https://i.postimg.cc/fR7dxBny/servicos-espelho.png'
     },
     {
       category: 'others',
       title: 'Guarda-Corpo em Vidro',
       description: 'Guarda-corpo em vidro temperado para escadas',
-      image: 'https://i.postimg.cc/Bj6t35v0/servicos-guarda-corpo.png'
+      image: 'https://i.postimg.cc/9QP9GJ5r/servicos-guarda-corpo.png'
     },
     {
       category: 'doors',
       title: 'Janelas de Vidro Modernas',
       description: 'Janelas de vidro temperado para residências',
-      image: 'https://i.postimg.cc/rDmzTGpL/Vidracaria-Londrina-janelas.png'
+      image: 'https://i.postimg.cc/y8hRFv4W/Vidracaria-Londrina-janelas.png'
     },
     {
       category: 'facades',
       title: 'Fachada de Vidro Comercial',
       description: 'Fachada em vidro temperado com pele de vidro',
-      image: 'https://i.postimg.cc/F7G1wChh/pele-de-vidro-vidracaria-londrina.png'
+      image: 'https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png'
     },
     {
       category: 'others',
       title: 'Escada de Vidro',
       description: 'Escada de vidro temperado para ambientes sofisticados',
-      image: 'https://i.postimg.cc/F7G1wChN/escada-de-vidro-Vidracaria-Londrina.png'
+      image: 'https://i.postimg.cc/cLGYgPjg/escada-de-vidro-Vidracaria-Londrina.png'
     }
   ];
 
