@@ -118,31 +118,47 @@ function VideoRolagem({ src, ate }: { src: string; ate: number }) {
   useEffect(() => {
     const v = video.current;
     if (!v || !carregar) return;
-    let quadro = 0;
     const secao = v.closest('section') as HTMLElement | null;
+    let quadro = 0;
+    let visivel = false;
+
+    // Para frente o vídeo TOCA (mais rápido ou mais devagar, conforme a distância):
+    // usa todos os quadros e fica liso. Para trás o navegador não toca ao contrário,
+    // então ali ele pula para o ponto certo.
     const passo = () => {
-      quadro = 0;
-      if (!secao || !v.duration || v.seeking) return;
+      quadro = visivel ? requestAnimationFrame(passo) : 0;
+      if (!secao || !v.duration) return;
       const p = parseFloat(secao.style.getPropertyValue('--p')) || 0;
       const alvo = Math.min(1, p / ate) * (v.duration - 0.05);
-      if (Math.abs(v.currentTime - alvo) > 0.06) v.currentTime = alvo;
+      const dif = alvo - v.currentTime;
+      if (dif > 0.04) {
+        v.playbackRate = Math.min(4, Math.max(0.5, dif * 3));
+        if (v.paused) v.play().catch(() => undefined);
+      } else if (dif < -0.25) {
+        if (!v.paused) v.pause();
+        if (!v.seeking) v.currentTime = alvo;
+      } else if (!v.paused) {
+        v.pause();
+      }
     };
-    const aoRolar = () => {
-      if (!quadro) quadro = requestAnimationFrame(passo);
-    };
+
+    const obs = new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if (visivel && !quadro) quadro = requestAnimationFrame(passo);
+      if (!visivel) v.pause();
+    });
+    obs.observe(v);
+
     // iPhone só mostra os quadros depois de um play; toca e pausa na hora (sem som)
     const destravar = () => {
       v.play().then(() => v.pause()).catch(() => undefined);
-      passo();
     };
     v.addEventListener('loadedmetadata', destravar);
-    v.addEventListener('seeked', aoRolar);
-    window.addEventListener('scroll', aoRolar, { passive: true });
     return () => {
+      obs.disconnect();
       v.removeEventListener('loadedmetadata', destravar);
-      v.removeEventListener('seeked', aoRolar);
-      window.removeEventListener('scroll', aoRolar);
       cancelAnimationFrame(quadro);
+      v.pause();
     };
   }, [carregar, ate]);
 
