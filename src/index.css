@@ -243,3 +243,24 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Caixas de texto das páginas de serviço: separadas do fundo; a que está no meio da tela fica destacada */
+.caixa {
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-left-width: 5px;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.caixa-clara { background: #f8fafc; }
+.caixa.ativa {
+  border-color: #2ba0a3;
+  box-shadow: 0 0 0 4px rgba(43, 160, 163, 0.15), 0 10px 25px -8px rgba(15, 23, 42, 0.25);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .caixa { transition: none; }
+  .caixa.ativa { transform: none; }
+}

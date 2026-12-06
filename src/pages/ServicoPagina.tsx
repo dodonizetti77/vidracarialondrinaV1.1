@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CheckCircle2, MessageCircle, Ruler, FileText, Wrench } from 'lucide-react';
 import ComoFunciona from '../components/ComoFunciona';
 import type { Passo, Efeito } from '../components/ComoFunciona';
@@ -45,7 +46,21 @@ interface Props {
   onAbrirServico: (slug: string) => void;
 }
 
+// A caixa que está no meio da tela ganha a borda colorida ("você está lendo aqui").
+function useCaixaLendo(chave: string) {
+  useEffect(() => {
+    const caixas = document.querySelectorAll<HTMLElement>('.caixa');
+    const obs = new IntersectionObserver(
+      (itens) => itens.forEach((e) => e.target.classList.toggle('ativa', e.isIntersecting)),
+      { rootMargin: '-42% 0px -42% 0px' },
+    );
+    caixas.forEach((c) => obs.observe(c));
+    return () => obs.disconnect();
+  }, [chave]);
+}
+
 export default function ServicoPagina({ servico, onAbrirServico }: Props) {
+  useCaixaLendo(servico.slug);
   const mensagem = encodeURIComponent(`Olá! Vim pelo site e quero um orçamento de ${servico.nome.toLowerCase()}.`);
   const outros = SERVICOS.filter((s) => s.slug !== servico.slug);
 
@@ -118,24 +133,36 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         </div>
       </section>
 
+      <ComoFunciona
+        efeito={servico.efeito}
+        imagem={servico.imagem}
+        alt={`${servico.nome} em Londrina - Vitral Vidros`}
+        passos={PASSOS}
+        linkWhatsApp={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
+      />
+
       {servico.sobre && (
-        <section className="container mx-auto px-4 pb-16 max-w-3xl">
-          <h2 className="text-3xl font-bold text-gray-800 mb-6">Sobre o serviço</h2>
-          <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
-            {servico.sobre.map((par) => (
-              <p key={par.slice(0, 30)}>{par}</p>
-            ))}
+        <section className="bg-slate-100 py-16">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8">Sobre o serviço</h2>
+            <div className="space-y-5">
+              {servico.sobre.map((par) => (
+                <p key={par.slice(0, 30)} className="caixa text-lg text-gray-700 leading-relaxed">
+                  {par}
+                </p>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       {servico.modelos && (
-        <section className="bg-gray-50 py-16">
+        <section className="bg-white py-16">
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Modelos e opções</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {servico.modelos.map(([nome, desc]) => (
-                <div key={nome} className="bg-white p-6 rounded-2xl shadow">
+                <div key={nome} className="caixa caixa-clara">
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">{nome}</h3>
                   <p className="text-gray-600">{desc}</p>
                 </div>
@@ -145,34 +172,28 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         </section>
       )}
 
-      <ComoFunciona
-        efeito={servico.efeito}
-        imagem={servico.imagem}
-        alt={`${servico.nome} em Londrina - Vitral Vidros`}
-        passos={PASSOS}
-        linkWhatsApp={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
-      />
-
       {servico.cuidados && (
-        <section className="container mx-auto px-4 py-16 max-w-3xl">
-          <h2 className="text-3xl font-bold text-gray-800 mb-6">Cuidados e limpeza</h2>
-          <ul className="space-y-3">
-            {servico.cuidados.map((c) => (
-              <li key={c} className="flex items-start gap-3 text-gray-700">
-                <CheckCircle2 className="w-5 h-5 text-primary-500 flex-shrink-0 mt-1" />
-                <span>{c}</span>
-              </li>
-            ))}
-          </ul>
+        <section className="bg-slate-100 py-16">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Cuidados e limpeza</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {servico.cuidados.map((c) => (
+                <div key={c} className="caixa flex items-start gap-3 text-gray-700">
+                  <CheckCircle2 className="w-5 h-5 text-primary-500 flex-shrink-0 mt-1" />
+                  <span>{c}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
-      <section className="bg-gray-50 py-16">
+      <section className="bg-white py-16">
         <div className="container mx-auto px-4 max-w-3xl">
           <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Perguntas frequentes</h2>
           <div className="space-y-6">
             {servico.perguntas.map(([pergunta, resposta]) => (
-              <div key={pergunta} className="bg-white p-6 rounded-2xl shadow">
+              <div key={pergunta} className="caixa caixa-clara">
                 <h3 className="font-semibold text-gray-800 mb-2">{pergunta}</h3>
                 <p className="text-gray-600">{resposta}</p>
               </div>
