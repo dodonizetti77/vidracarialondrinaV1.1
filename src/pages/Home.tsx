@@ -20,42 +20,42 @@ export default function Home() {
     {
       title: "Box para Banheiro",
       description: "Box de vidro temperado 8mm com acabamento premium e instalação profissional",
-      image: "https://i.postimg.cc/fJ5k1qMT/servicos-box-para-banheiro.png",
+      image: "https://i.postimg.cc/dv4GjNCf/Box-para-Banheiro.jpg",
       features: ["Vidro temperado 8mm", "Perfis em alumínio premium", "Garantia de 5 anos"],
       link: "#orcamento"
     },
     {
       title: "Espelhos Sob Medida",
       description: "Espelhos convencionais e decorativos com lapidação e bisotê",
-      image: "https://i.postimg.cc/sMX1zP2C/servicos-espelho.png",
+      image: "https://i.postimg.cc/vM35t2nr/Espelhos.jpg",
       features: ["Espessuras variadas", "Acabamento bisotê", "Instalação segura"],
       link: "#orcamento"
     },
     {
       title: "Janelas de Vidro",
       description: "Janelas de vidro temperado para residências e empresas",
-      image: "https://i.postimg.cc/rDmzTGpL/Vidracaria-Londrina-janelas.png",
+      image: "https://images.pexels.com/photos/28145542/pexels-photo-28145542.jpeg?auto=compress&cs=tinysrgb&w=800",
       features: ["Vidro temperado", "Perfis modernos", "Isolamento térmico"],
       link: "#orcamento"
     },
     {
       title: "Guarda-Corpo",
       description: "Guarda-corpo em vidro temperado para sacadas, escadas e mezaninos",
-      image: "https://i.postimg.cc/Bj6t35v0/servicos-guarda-corpo.png",
+      image: "https://i.postimg.cc/ZZTr3zWs/Guarda-Corpo-de-Vidro.jpg",
       features: ["Segurança certificada", "Vidro laminado", "Instalação especializada"],
       link: "#orcamento"
     },
     {
       title: "Fachadas de Vidro",
       description: "Fachadas comerciais em vidro temperado e laminado",
-      image: "https://i.postimg.cc/F7G1wChh/pele-de-vidro-vidracaria-londrina.png",
+      image: "https://i.postimg.cc/mR87yp9q/Fachadas-de-Vidro.jpg",
       features: ["Estrutura em alumínio", "Vidros de segurança", "Projeto completo"],
       link: "#orcamento"
     },
     {
       title: "Escadas de Vidro",
       description: "Escadas e degraus em vidro temperado para ambientes sofisticados",
-      image: "https://i.postimg.cc/F7G1wChN/escada-de-vidro-Vidracaria-Londrina.png",
+      image: "https://images.pexels.com/photos/35699360/pexels-photo-35699360.jpeg?auto=compress&cs=tinysrgb&w=800",
       features: ["Vidro temperado", "Design exclusivo", "Estrutura reforçada"],
       link: "#orcamento"
     }

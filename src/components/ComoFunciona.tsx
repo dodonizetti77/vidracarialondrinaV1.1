@@ -73,6 +73,16 @@ function Reflexo() {
   );
 }
 
+function FimVitral({ imagem, alt }: { imagem: string; alt: string }) {
+  return (
+    <img src={imagem} alt={alt} loading="lazy" decoding="async"
+      className="absolute inset-0 w-full h-full object-cover will-change-transform"
+      style={{ transform: 'scale(calc(1.2 - max(0, var(--p) - 0.72) * 0.7))', opacity: 'calc((var(--p) - 0.72) * 7)' }} />
+  );
+}
+
+const pexelsVideo = (caminho: string) => `https://videos.pexels.com/video-files/${caminho}`;
+
 function FotoBase({ imagem, alt }: { imagem: string; alt: string }) {
   return (
     <img
@@ -151,15 +161,14 @@ function VideoRolagem({ src, ate }: { src: string; ate: number }) {
 }
 
 function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: string }) {
-  // Box: vapor no vidro que vai sumindo
+  // Box: vídeo andando pelo banheiro até o box (anda com a rolagem), com vapor no vidro que some.
+  // Vídeo: Pexels (uso livre). Termina na foto da Vitral.
   if (efeito === 'vapor') {
     return (
       <>
-        <FotoBase imagem={imagem} alt={alt} />
-        <img src={imagem} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="absolute inset-0 w-full h-full object-cover blur-xl scale-110"
-          style={{ opacity: 'calc(1 - var(--p) * 1.6)' }} />
-        <div className="absolute inset-0 bg-white/25" style={{ opacity: 'calc(1 - var(--p) * 1.6)' }} aria-hidden="true" />
+        <VideoRolagem src={pexelsVideo('7578551/7578551-sd_960_540_30fps.mp4')} ate={0.75} />
+        <div className="absolute inset-0 backdrop-blur-0 bg-white/30" style={{ opacity: 'calc(0.9 - var(--p) * 2)' }} aria-hidden="true" />
+        <FimVitral imagem={imagem} alt={alt} />
         <Reflexo />
       </>
     );
@@ -199,38 +208,24 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
     );
   }
 
-  // Fachadas: olhando de baixo um prédio de vidro, a câmera sobe em direção ao topo,
-  // e no fim aparece a foto da Vitral. Foto do prédio: Pexels (uso livre).
+  // Fachadas: vídeo olhando para cima numa fachada de vidro (anda com a rolagem).
+  // Vídeo: Pexels (uso livre). Termina na foto da Vitral.
   if (efeito === 'fachada') {
-    const predio = 'https://images.pexels.com/photos/26238613/pexels-photo-26238613.jpeg?auto=compress&cs=tinysrgb&w=1600';
     return (
-      <div className="absolute inset-0" style={{ perspective: '1000px' }}>
-        <img src={predio} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="absolute inset-0 w-full h-full object-cover will-change-transform"
-          style={{
-            objectPosition: '50% 100%',
-            transformOrigin: '50% 15%',
-            transform: 'rotateX(calc((1 - var(--p)) * 14deg)) scale(calc(1.05 + var(--p) * 1.6))',
-            opacity: 'calc((0.82 - var(--p)) * 7)',
-          }} />
-        <img src={imagem} alt={alt} loading="lazy" decoding="async"
-          className="absolute inset-0 w-full h-full object-cover will-change-transform"
-          style={{ transform: 'scale(calc(1.25 - max(0, var(--p) - 0.68) * 0.7))', opacity: 'calc((var(--p) - 0.68) * 7)' }} />
+      <>
+        <VideoRolagem src={pexelsVideo('6247459/6247459-sd_960_540_30fps.mp4')} ate={0.75} />
+        <FimVitral imagem={imagem} alt={alt} />
         <Reflexo />
-      </div>
+      </>
     );
   }
 
-  // Vidro temperado: sai do forno avermelhado, esfria para azul e fica cristalino
+  // Vidro temperado: vídeo do vidro no fogo (anda com a rolagem), que esfria na foto da Vitral.
+  // Vídeo: Pexels (uso livre).
   return (
     <>
-      <FotoBase imagem={imagem} alt={alt} />
-      <div className="absolute inset-0 bg-gradient-to-t from-orange-600 via-amber-500 to-red-500 mix-blend-color"
-        style={{ opacity: 'calc(1 - var(--p) * 2.2)' }} aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-orange-500/70 to-transparent mix-blend-screen"
-        style={{ opacity: 'calc(1 - var(--p) * 2.2)' }} aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/50 to-sky-200/30"
-        style={{ opacity: 'calc(min(var(--p) * 3, (1 - var(--p)) * 2.5) * 0.7)' }} aria-hidden="true" />
+      <VideoRolagem src={pexelsVideo('7520871/7520871-sd_960_506_25fps.mp4')} ate={0.75} />
+      <FimVitral imagem={imagem} alt={alt} />
       <Reflexo />
     </>
   );
