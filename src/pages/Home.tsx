@@ -4,6 +4,38 @@ import AnimatedSection from '../components/AnimatedSection';
 import SEOHead from '../components/SEOHead';
 import VideoPlayer from '../components/VideoPlayer';
 
+type Slide = { src: string; posicao: string };
+
+// Foto do card; com "slides", troca sozinha a cada 4 s com uma passagem suave.
+function CardImagem({ imagem, titulo, slides }: { imagem: string; titulo: string; slides?: Slide[] }) {
+  const [atual, setAtual] = useState(0);
+  useEffect(() => {
+    if (!slides || slides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setAtual((i) => (i + 1) % slides.length), 4000);
+    return () => clearInterval(t);
+  }, [slides]);
+
+  if (!slides || slides.length < 2) {
+    return <img src={imagem} alt={titulo} className="w-full h-full object-cover" loading="lazy" />;
+  }
+  return (
+    <>
+      {slides.map((sl, i) => (
+        <img
+          key={sl.src}
+          src={sl.src}
+          alt={i === 0 ? titulo : ''}
+          aria-hidden={i !== 0}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+          style={{ objectPosition: sl.posicao, opacity: i === atual ? 1 : 0 }}
+        />
+      ))}
+    </>
+  );
+}
+
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -28,7 +60,11 @@ export default function Home() {
       title: "Espelhos Sob Medida",
       description: "Espelhos convencionais e decorativos com lapidação e bisotê",
       image: "https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=800",
-      posicao: "50% 6%", // mostra os espelhos inteiros no quadro
+      slides: [
+        { src: "https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=800", posicao: "50% 6%" },
+        { src: "https://images.pexels.com/photos/29139295/pexels-photo-29139295.jpeg?auto=compress&cs=tinysrgb&w=800", posicao: "50% 40%" },
+        { src: "https://images.pexels.com/photos/17336958/pexels-photo-17336958.jpeg?auto=compress&cs=tinysrgb&w=800", posicao: "50% 40%" },
+      ],
       features: ["Espessuras variadas", "Acabamento bisotê", "Instalação segura"],
       link: "#orcamento"
     },
@@ -50,6 +86,10 @@ export default function Home() {
       title: "Fachadas de Vidro",
       description: "Fachadas comerciais em vidro temperado e laminado",
       image: "https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png",
+      slides: [
+        { src: "https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png", posicao: "50% 50%" },
+        { src: "https://images.pexels.com/photos/26238613/pexels-photo-26238613.jpeg?auto=compress&cs=tinysrgb&w=800", posicao: "50% 50%" },
+      ],
       features: ["Estrutura em alumínio", "Vidros de segurança", "Projeto completo"],
       link: "#orcamento"
     },
@@ -266,12 +306,10 @@ export default function Home() {
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="relative h-72 overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                      style={{ objectPosition: (service as { posicao?: string }).posicao || '50% 50%' }}
-                      loading="lazy"
+                    <CardImagem
+                      imagem={service.image}
+                      titulo={service.title}
+                      slides={(service as { slides?: Slide[] }).slides}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent opacity-70" />
                     <div className="absolute bottom-0 left-0 right-0 p-6">
