@@ -1,12 +1,41 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X, Phone, MessageCircle, ChevronDown } from 'lucide-react';
+import { SERVICOS } from '../pages/ServicoPagina';
 
 interface HeaderProps {
   currentPage: string;
   onNavigate: (page: string) => void;
+  onAbrirServico?: (slug: string) => void;
 }
 
-export default function Header({ currentPage, onNavigate }: HeaderProps) {
+export default function Header({ currentPage, onNavigate, onAbrirServico }: HeaderProps) {
+  // submenu de Serviços (lista as páginas de cada serviço)
+  const [subAberto, setSubAberto] = useState(false);
+  const [subMobile, setSubMobile] = useState(false);
+  const caixaSub = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!subAberto) return;
+    const fora = (e: MouseEvent) => {
+      if (caixaSub.current && !caixaSub.current.contains(e.target as Node)) setSubAberto(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setSubAberto(false);
+    document.addEventListener('mousedown', fora);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('mousedown', fora);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [subAberto]);
+
+  const abrirServico = (slug: string) => {
+    setSubAberto(false);
+    setSubMobile(false);
+    setIsMobileMenuOpen(false);
+    if (onAbrirServico) onAbrirServico(slug);
+    else window.location.href = `/${slug}`;
+  };
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -64,7 +93,43 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
           </button>
 
           <nav className="hidden lg:flex items-center space-x-8" role="navigation" aria-label="Menu principal">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => item.id === 'services' ? (
+              <div key={item.id} className="relative" ref={caixaSub}>
+                <button
+                  onClick={() => setSubAberto((v) => !v)}
+                  aria-haspopup="true"
+                  aria-expanded={subAberto}
+                  className={`flex items-center gap-1 text-sm font-medium transition-colors duration-300 ${
+                    (isScrolled || currentPage !== 'home') ? 'text-gray-700 hover:text-primary-600' : 'text-gray-100 hover:text-white'
+                  } ${currentPage === 'services' ? ((isScrolled || currentPage !== 'home') ? '!text-primary-600' : '!text-white') : ''}`}
+                >
+                  {item.label}
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${subAberto ? 'rotate-180' : ''}`} />
+                </button>
+                {subAberto && (
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-64 bg-white rounded-xl shadow-2xl ring-1 ring-black/5 py-2 z-50">
+                    <a
+                      href="/servicos"
+                      onClick={(e) => { e.preventDefault(); setSubAberto(false); onNavigate('services'); }}
+                      className="block px-4 py-2.5 text-sm font-semibold text-gray-800 hover:bg-primary-50 hover:text-primary-700"
+                    >
+                      Todos os serviços
+                    </a>
+                    <div className="my-1 border-t border-gray-100" />
+                    {SERVICOS.map((sv) => (
+                      <a
+                        key={sv.slug}
+                        href={`/${sv.slug}`}
+                        onClick={(e) => { e.preventDefault(); abrirServico(sv.slug); }}
+                        className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700"
+                      >
+                        {sv.nome}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
@@ -126,7 +191,37 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
 
         {isMobileMenuOpen && (
           <div className="lg:hidden mt-4 py-4 bg-white rounded-lg shadow-xl animate-slide-up">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => item.id === 'services' ? (
+              <div key={item.id}>
+                <button
+                  onClick={() => setSubMobile((v) => !v)}
+                  aria-expanded={subMobile}
+                  className="flex items-center justify-between w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  {item.label}
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${subMobile ? 'rotate-180' : ''}`} />
+                </button>
+                {subMobile && (
+                  <div className="pl-4 pb-2 bg-gray-50">
+                    <button
+                      onClick={() => { onNavigate('services'); setIsMobileMenuOpen(false); setSubMobile(false); }}
+                      className="block w-full text-left px-4 py-2.5 text-sm font-semibold text-gray-800"
+                    >
+                      Todos os serviços
+                    </button>
+                    {SERVICOS.map((sv) => (
+                      <button
+                        key={sv.slug}
+                        onClick={() => abrirServico(sv.slug)}
+                        className="block w-full text-left px-4 py-2.5 text-sm text-gray-700"
+                      >
+                        {sv.nome}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
                 key={item.id}
                 onClick={() => {

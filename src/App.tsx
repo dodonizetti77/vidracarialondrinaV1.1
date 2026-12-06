@@ -72,7 +72,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Header currentPage={currentPage} onNavigate={handleNavigate} />
+      <Header currentPage={currentPage} onNavigate={handleNavigate}  onAbrirServico={abrirServico} />
       <main>{renderPage()}</main>
       <NeighborhoodSEO />
       <Footer />
