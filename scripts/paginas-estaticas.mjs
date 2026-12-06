@@ -88,8 +88,16 @@ function conteudoInicio() {
 </main>`;
 }
 
+// O texto pronto fica no HTML (o Google e as IAs leem), mas invisível para quem
+// visita até o React carregar e trocar pelo site de verdade. Sem isso aparecia
+// um "texto cru" por meio segundo. Se o JavaScript estiver desligado, o texto aparece.
+const ESCONDER = `<style id="esconder-texto-pronto">#root>.texto-pronto{visibility:hidden}</style>
+<noscript><style>#root>.texto-pronto{visibility:visible}</style></noscript>`;
+
 const comConteudo = (html, corpo) => {
   if (!html.includes('<div id="root"></div>')) throw new Error('Não achei <div id="root"></div>');
+  html = html.replace('</head>', `${ESCONDER}\n</head>`);
+  corpo = corpo.replace('<main>', '<main class="texto-pronto">');
   return html.replace('<div id="root"></div>', `<div id="root">${corpo}</div>`);
 };
 
