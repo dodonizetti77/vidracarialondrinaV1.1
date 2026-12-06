@@ -19,6 +19,9 @@ export type Servico = {
   itens: string[];
   perguntas: string[][];
   efeito?: Efeito;
+  sobre?: string[];
+  modelos?: string[][];
+  cuidados?: string[];
 };
 
 // imagem otimizada para a tela (o JSON guarda o link original, usado no compartilhamento)
@@ -115,6 +118,33 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         </div>
       </section>
 
+      {servico.sobre && (
+        <section className="container mx-auto px-4 pb-16 max-w-3xl">
+          <h2 className="text-3xl font-bold text-gray-800 mb-6">Sobre o serviço</h2>
+          <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
+            {servico.sobre.map((par) => (
+              <p key={par.slice(0, 30)}>{par}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {servico.modelos && (
+        <section className="bg-gray-50 py-16">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Modelos e opções</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {servico.modelos.map(([nome, desc]) => (
+                <div key={nome} className="bg-white p-6 rounded-2xl shadow">
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2">{nome}</h3>
+                  <p className="text-gray-600">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <ComoFunciona
         efeito={servico.efeito}
         imagem={servico.imagem}
@@ -122,6 +152,20 @@ export default function ServicoPagina({ servico, onAbrirServico }: Props) {
         passos={PASSOS}
         linkWhatsApp={`https://wa.me/${WHATSAPP}?text=${mensagem}`}
       />
+
+      {servico.cuidados && (
+        <section className="container mx-auto px-4 py-16 max-w-3xl">
+          <h2 className="text-3xl font-bold text-gray-800 mb-6">Cuidados e limpeza</h2>
+          <ul className="space-y-3">
+            {servico.cuidados.map((c) => (
+              <li key={c} className="flex items-start gap-3 text-gray-700">
+                <CheckCircle2 className="w-5 h-5 text-primary-500 flex-shrink-0 mt-1" />
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="bg-gray-50 py-16">
         <div className="container mx-auto px-4 max-w-3xl">

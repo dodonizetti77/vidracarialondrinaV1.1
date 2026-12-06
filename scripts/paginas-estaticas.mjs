@@ -66,8 +66,11 @@ function conteudo(s) {
 <h2>O que fazemos</h2>
 <ul>${s.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
 <p><a href="https://wa.me/${WHATSAPP}?text=${msg}">Pedir orçamento pelo WhatsApp</a> · Orçamento grátis · Parcelamento em até 18x</p>
+${(s.sobre||[]).length ? `<h2>Sobre o serviço</h2>${s.sobre.map((t) => `<p>${esc(t)}</p>`).join('')}` : ''}
+${(s.modelos||[]).length ? `<h2>Modelos e opções</h2><ul>${s.modelos.map(([n, d]) => `<li><strong>${esc(n)}</strong>: ${esc(d)}</li>`).join('')}</ul>` : ''}
 <h2>Como funciona</h2>
 <ol><li>Chame no WhatsApp: mande uma foto do local e as medidas aproximadas.</li><li>Medição no local: a gente vai até você e tira a medida certa.</li><li>Orçamento grátis, com parcelamento em até 18x.</li><li>Instalação pela nossa equipe.</li></ol>
+${(s.cuidados||[]).length ? `<h2>Cuidados e limpeza</h2><ul>${s.cuidados.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
 <h2>Perguntas frequentes</h2>
 ${s.perguntas.map(([p, r]) => `<h3>${esc(p)}</h3><p>${esc(r)}</p>`).join('\n')}
 <h2>Outros serviços</h2>

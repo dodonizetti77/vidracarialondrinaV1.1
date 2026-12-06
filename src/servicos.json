@@ -26,9 +26,50 @@
       [
         "Como peço um orçamento de box em Londrina?",
         "Chame no WhatsApp com a medida aproximada ou uma foto do banheiro. O orçamento é grátis e dá para parcelar em até 18x."
+      ],
+      [
+        "Qual a diferença entre vidro de 8mm e 10mm no box?",
+        "O de 10mm é mais robusto e costuma ser usado em portas maiores ou modelos sem muitos perfis. O de 8mm atende bem a maioria dos boxes de correr. Na medição a gente indica o melhor para o seu caso."
+      ],
+      [
+        "Dá para fazer box até o teto?",
+        "Dá. O box até o teto segura melhor o vapor e deixa o banheiro com visual mais moderno."
+      ],
+      [
+        "Vocês atendem todos os bairros de Londrina?",
+        "Sim, atendemos Londrina inteira e cidades próximas. Fale pelo WhatsApp e informe o seu bairro."
       ]
     ],
-    "efeito": "vapor"
+    "efeito": "vapor",
+    "sobre": [
+      "O box de vidro temperado deixa o banheiro mais bonito, fácil de limpar e mantém a água dentro da área do chuveiro. Por ser temperado, o vidro é bem mais resistente que o comum e, se quebrar, se desfaz em pedaços pequenos, sem pontas cortantes.",
+      "Na Vitral Vidros, cada box é feito sob medida para o seu banheiro em Londrina. A gente mede no local, ajuda a escolher o modelo, a cor do vidro e o acabamento dos perfis, e faz a instalação.",
+      "Serve tanto para banheiro pequeno, onde o box de correr economiza espaço, quanto para banheiros maiores, onde o box de abrir ou até o vidro do chão ao teto deixa o ambiente mais moderno."
+    ],
+    "modelos": [
+      [
+        "Box de correr",
+        "Uma folha fixa e uma que corre. Ideal para banheiro pequeno, porque não precisa de espaço para abrir a porta."
+      ],
+      [
+        "Box de abrir",
+        "Porta que abre para fora, com visual mais limpo. Indicado quando há espaço livre na frente do chuveiro."
+      ],
+      [
+        "Box sanfonado",
+        "As folhas dobram umas sobre as outras e liberam quase toda a passagem."
+      ],
+      [
+        "Box de canto",
+        "Duas faces de vidro fechando o canto do banheiro, com entrada pela quina ou pela lateral."
+      ]
+    ],
+    "cuidados": [
+      "Puxe a água do vidro com um rodinho depois do banho para evitar manchas de calcário.",
+      "Limpe com pano macio, água e sabão neutro. Evite palha de aço e produtos abrasivos.",
+      "Mantenha as roldanas e trilhos limpos para o box de correr deslizar sem esforço.",
+      "Se a porta começar a raspar ou desalinhar, peça um ajuste antes que force o vidro."
+    ]
   },
   {
     "slug": "espelhos-londrina",
@@ -57,9 +98,50 @@
       [
         "Vocês instalam o espelho?",
         "Sim. Fazemos a colagem e a fixação no local."
+      ],
+      [
+        "Espelho grande na sala aumenta o ambiente?",
+        "Aumenta a sensação de espaço e de luz, principalmente quando fica de frente ou ao lado de uma janela."
+      ],
+      [
+        "Qual a diferença entre bisotê e lapidação?",
+        "A lapidação deixa a borda reta e polida. O bisotê faz um chanfro na borda, que dá um acabamento mais decorativo."
+      ],
+      [
+        "Dá para colocar espelho em academia ou loja?",
+        "Dá. Fazemos espelhos grandes para academias, salões, lojas e provadores."
       ]
     ],
-    "efeito": "espelho"
+    "efeito": "espelho",
+    "sobre": [
+      "Espelho sob medida resolve o espaço exato da parede, aumenta a sensação de amplitude e ilumina o ambiente. É muito usado em banheiros, salas, quartos, halls de entrada, academias e lojas.",
+      "A Vitral Vidros corta o espelho na medida certa e faz o acabamento das bordas, como bisotê ou lapidação, além de cuidar da instalação com colagem e fixação seguras.",
+      "Você pode escolher entre espelho incolor, bronze ou fumê, e entre modelos retangulares, redondos, orgânicos ou de corpo inteiro, conforme o estilo do ambiente."
+    ],
+    "modelos": [
+      [
+        "Espelho com bisotê",
+        "Borda chanfrada que dá um acabamento elegante e reflete a luz nas laterais."
+      ],
+      [
+        "Espelho lapidado",
+        "Borda reta e polida, com visual limpo e moderno."
+      ],
+      [
+        "Espelho bronze ou fumê",
+        "Tons mais escuros que deixam o ambiente aconchegante e sofisticado."
+      ],
+      [
+        "Espelho de corpo inteiro",
+        "Ideal para quarto, closet, hall ou academia."
+      ]
+    ],
+    "cuidados": [
+      "Limpe com pano de microfibra seco ou levemente úmido.",
+      "Evite borrifar produto direto no espelho, para o líquido não escorrer até a borda.",
+      "Não use produtos com amônia ou abrasivos, que podem manchar o fundo do espelho.",
+      "Em banheiros, mantenha o ambiente ventilado para reduzir a umidade nas bordas."
+    ]
   },
   {
     "slug": "guarda-corpo-vidro-londrina",
@@ -88,9 +170,50 @@
       [
         "Como funciona o orçamento?",
         "Chame no WhatsApp com fotos e medidas aproximadas. A medida final é tirada no local."
+      ],
+      [
+        "Guarda-corpo de vidro é seguro?",
+        "Sim, quando feito com vidro temperado ou laminado na espessura certa e com fixação adequada ao projeto."
+      ],
+      [
+        "Dá para usar em área externa?",
+        "Dá. O guarda-corpo de vidro é muito usado em sacadas, varandas e áreas de piscina."
+      ],
+      [
+        "Inox ou alumínio, qual escolher?",
+        "O inox tem visual mais sofisticado e é muito resistente. O alumínio é mais leve e tem várias cores. Na visita a gente mostra as opções."
       ]
     ],
-    "efeito": "guarda-corpo"
+    "efeito": "guarda-corpo",
+    "sobre": [
+      "O guarda-corpo de vidro protege sacadas, escadas e mezaninos sem tirar a vista. Ele deixa o ambiente mais iluminado e com aparência moderna, e combina com casas e prédios.",
+      "Na Vitral Vidros, usamos vidro temperado de 10mm ou 12mm, conforme o projeto, com perfis em inox ou alumínio. A medida é tirada no local e a instalação é feita pela nossa equipe em Londrina e região.",
+      "Também fazemos corrimão para acompanhar o guarda-corpo, deixando a escada ou a sacada mais segura e bonita."
+    ],
+    "modelos": [
+      [
+        "Guarda-corpo com perfil (U ou cantoneira)",
+        "O vidro fica encaixado num perfil no chão, com visual limpo e quase sem estrutura aparente."
+      ],
+      [
+        "Guarda-corpo com botões",
+        "O vidro é preso por botões de inox na lateral da laje ou da escada."
+      ],
+      [
+        "Com corrimão",
+        "Um corrimão em inox ou alumínio por cima do vidro, para mais apoio."
+      ],
+      [
+        "Para escadas",
+        "Painéis acompanhando a inclinação da escada, sob medida."
+      ]
+    ],
+    "cuidados": [
+      "Limpe o vidro com água e sabão neutro e seque com pano macio.",
+      "Confira de vez em quando se os botões ou perfis estão firmes.",
+      "Em áreas externas, a limpeza periódica evita manchas da chuva e da poeira.",
+      "Evite pendurar vasos ou objetos pesados no guarda-corpo."
+    ]
   },
   {
     "slug": "fachadas-vidro-londrina",
@@ -119,9 +242,50 @@
       [
         "Como começo o projeto?",
         "Chame no WhatsApp com fotos do local. Depois agendamos a medição."
+      ],
+      [
+        "Fachada de vidro esquenta o ambiente?",
+        "Depende do vidro. Existem vidros refletivos e de controle solar que reduzem o calor. Na visita indicamos a melhor opção."
+      ],
+      [
+        "Temperado ou laminado na fachada?",
+        "O temperado é mais resistente a impacto. O laminado mantém os pedaços presos se quebrar. A escolha depende do projeto e da altura."
+      ],
+      [
+        "Vocês fazem fachada para casa também?",
+        "Sim, fazemos para comércio e para residências."
       ]
     ],
-    "efeito": "fachada"
+    "efeito": "fachada",
+    "sobre": [
+      "A fachada de vidro valoriza o imóvel, deixa a loja mais visível para quem passa na rua e traz muita luz natural para dentro. É usada em comércios, escritórios, clínicas e também em casas.",
+      "A Vitral Vidros faz projetos sob medida com vidro temperado ou laminado e estrutura em alumínio, incluindo sistemas como o spider glass, em que o vidro é preso por peças de inox e a estrutura quase não aparece.",
+      "Começamos com fotos do local, depois agendamos a medição em Londrina e região e apresentamos a solução que combina com o seu imóvel."
+    ],
+    "modelos": [
+      [
+        "Pele de vidro",
+        "Grandes painéis de vidro cobrindo a fachada, com aparência contínua e moderna."
+      ],
+      [
+        "Spider glass",
+        "Vidros presos por peças de inox (aranhas), com o mínimo de estrutura aparente."
+      ],
+      [
+        "Vitrine comercial",
+        "Fachada de loja com vidro amplo para expor produtos e atrair clientes."
+      ],
+      [
+        "Portas e janelas integradas",
+        "Portas de vidro, portas automáticas e janelas na mesma linguagem da fachada."
+      ]
+    ],
+    "cuidados": [
+      "Programe limpezas periódicas, principalmente em ruas com muita poeira.",
+      "Use rodo e pano macio. Evite produtos abrasivos que riscam o vidro.",
+      "Verifique vedações e borrachas de tempos em tempos para evitar infiltração.",
+      "Em portas de vidro, confira as dobradiças e molas para não sobrecarregar o vidro."
+    ]
   },
   {
     "slug": "vidro-temperado-londrina",
@@ -150,8 +314,49 @@
       [
         "O vidro temperado é cortado sob medida?",
         "Sim. Ele é feito na medida certa para o seu projeto."
+      ],
+      [
+        "Por que o vidro temperado é mais seguro?",
+        "Porque é bem mais resistente e, se quebrar, se desfaz em pedaços pequenos e sem pontas cortantes."
+      ],
+      [
+        "Dá para cortar o vidro temperado depois?",
+        "Não. Ele precisa ser cortado e furado antes da têmpera. Por isso a medida tem que ser exata."
+      ],
+      [
+        "Qual espessura escolher?",
+        "Depende do uso: janelas e boxes costumam usar de 6mm a 10mm; portas, guarda-corpos e tampos maiores pedem espessuras maiores. A gente indica na medição."
       ]
     ],
-    "efeito": "tempera"
+    "efeito": "tempera",
+    "sobre": [
+      "O vidro temperado passa por um processo de aquecimento e resfriamento rápido que o deixa muito mais resistente que o vidro comum. Se quebrar, ele se desfaz em pedaços pequenos e sem pontas, o que diminui o risco de cortes.",
+      "Por isso ele é usado em portas, janelas, boxes, tampos, divisórias, guarda-corpos e fachadas. Na Vitral Vidros, o vidro temperado é feito sob medida, de 6mm a 19mm, nas cores incolor, fumê, bronze e verde.",
+      "Um detalhe importante: o vidro temperado não pode ser cortado nem furado depois de pronto. Por isso a medição precisa ser exata, e a gente faz isso no local, em Londrina e região."
+    ],
+    "modelos": [
+      [
+        "Portas e janelas",
+        "Portas de abrir ou de correr e janelas com vidro temperado, mais seguras."
+      ],
+      [
+        "Tampos de mesa e balcões",
+        "Tampos sob medida com acabamento nas bordas."
+      ],
+      [
+        "Divisórias",
+        "Separação de ambientes em escritórios, clínicas e casas, sem perder a luz."
+      ],
+      [
+        "Box e guarda-corpo",
+        "As aplicações mais comuns, sempre com vidro temperado."
+      ]
+    ],
+    "cuidados": [
+      "Limpe com água e sabão neutro e seque com pano macio.",
+      "Evite batidas fortes nas bordas e nos cantos, que são os pontos mais sensíveis.",
+      "Não tente cortar ou furar o vidro temperado depois de instalado.",
+      "Ao notar lascas nas bordas, chame um profissional para avaliar."
+    ]
   }
 ]
