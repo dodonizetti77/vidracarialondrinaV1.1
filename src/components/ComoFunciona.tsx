@@ -164,7 +164,9 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
   return (
     <>
       <FotoBase imagem={imagem} alt={alt} />
-      <div className="absolute inset-0 bg-gradient-to-t from-red-600/80 via-orange-500/60 to-amber-300/40 mix-blend-multiply"
+      <div className="absolute inset-0 bg-gradient-to-t from-orange-600 via-amber-500 to-red-500 mix-blend-color"
+        style={{ opacity: 'calc(1 - var(--p) * 2.2)' }} aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-orange-500/70 to-transparent mix-blend-screen"
         style={{ opacity: 'calc(1 - var(--p) * 2.2)' }} aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/50 to-sky-200/30"
         style={{ opacity: 'calc(min(var(--p) * 3, (1 - var(--p)) * 2.5) * 0.7)' }} aria-hidden="true" />
