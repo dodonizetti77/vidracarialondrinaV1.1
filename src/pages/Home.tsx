@@ -28,6 +28,7 @@ export default function Home() {
       title: "Espelhos Sob Medida",
       description: "Espelhos convencionais e decorativos com lapidação e bisotê",
       image: "https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=800",
+      posicao: "50% 22%", // mostra os espelhos inteiros no quadro
       features: ["Espessuras variadas", "Acabamento bisotê", "Instalação segura"],
       link: "#orcamento"
     },
@@ -269,6 +270,7 @@ export default function Home() {
                       src={service.image}
                       alt={service.title}
                       className="w-full h-full object-cover"
+                      style={{ objectPosition: (service as { posicao?: string }).posicao || '50% 50%' }}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent opacity-70" />
