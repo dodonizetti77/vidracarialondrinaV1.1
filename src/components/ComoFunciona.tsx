@@ -76,7 +76,7 @@ function Reflexo() {
 function FimVitral({ imagem, alt }: { imagem: string; alt: string }) {
   return (
     <img src={imagem} alt={alt} loading="lazy" decoding="async"
-      className="absolute inset-0 w-full h-full object-cover will-change-transform"
+      className="absolute inset-0 w-full h-full object-cover"
       style={{ transform: 'scale(calc(1.2 - max(0, var(--p) - 0.72) * 0.7))', opacity: 'calc((var(--p) - 0.72) * 7)' }} />
   );
 }
@@ -125,7 +125,7 @@ function VideoRolagem({ src, ate }: { src: string; ate: number }) {
       if (!secao || !v.duration || v.seeking) return;
       const p = parseFloat(secao.style.getPropertyValue('--p')) || 0;
       const alvo = Math.min(1, p / ate) * (v.duration - 0.05);
-      if (Math.abs(v.currentTime - alvo) > 0.03) v.currentTime = alvo;
+      if (Math.abs(v.currentTime - alvo) > 0.06) v.currentTime = alvo;
     };
     const aoRolar = () => {
       if (!quadro) quadro = requestAnimationFrame(passo);
@@ -155,7 +155,6 @@ function VideoRolagem({ src, ate }: { src: string; ate: number }) {
       preload="auto"
       aria-hidden="true"
       className="absolute inset-0 w-full h-full object-cover"
-      style={{ transform: 'scale(1.05)' }}
     />
   );
 }
@@ -166,10 +165,9 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
   if (efeito === 'vapor') {
     return (
       <>
-        <VideoRolagem src={pexelsVideo('7578551/7578551-sd_960_540_30fps.mp4')} ate={0.75} />
+        <VideoRolagem src={pexelsVideo('7578551/7578551-sd_640_360_30fps.mp4')} ate={0.75} />
         <div className="absolute inset-0 backdrop-blur-0 bg-white/30" style={{ opacity: 'calc(0.9 - var(--p) * 2)' }} aria-hidden="true" />
         <FimVitral imagem={imagem} alt={alt} />
-        <Reflexo />
       </>
     );
   }
@@ -179,11 +177,10 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
   if (efeito === 'espelho') {
     return (
       <>
-        <VideoRolagem src="https://videos.pexels.com/video-files/8403602/8403602-sd_960_540_30fps.mp4" ate={0.75} />
+        <VideoRolagem src={pexelsVideo('8403602/8403602-sd_640_360_30fps.mp4')} ate={0.75} />
         <img src={imagem} alt={alt} loading="lazy" decoding="async"
           className="absolute inset-0 w-full h-full object-cover will-change-transform"
           style={{ transform: 'scale(calc(1.2 - max(0, var(--p) - 0.72) * 0.7))', opacity: 'calc((var(--p) - 0.72) * 7)' }} />
-        <Reflexo />
       </>
     );
   }
@@ -213,20 +210,18 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
   if (efeito === 'fachada') {
     return (
       <>
-        <VideoRolagem src={pexelsVideo('6247459/6247459-sd_960_540_30fps.mp4')} ate={0.75} />
+        <VideoRolagem src={pexelsVideo('6247459/6247459-sd_640_360_30fps.mp4')} ate={0.75} />
         <FimVitral imagem={imagem} alt={alt} />
-        <Reflexo />
       </>
     );
   }
 
-  // Vidro temperado: vídeo do vidro no fogo (anda com a rolagem), que esfria na foto da Vitral.
+  // Vidro temperado: vídeo de fábrica com chapas de vidro nos rolos (anda com a rolagem), termina na foto da Vitral.
   // Vídeo: Pexels (uso livre).
   return (
     <>
-      <VideoRolagem src={pexelsVideo('7520871/7520871-sd_960_506_25fps.mp4')} ate={0.75} />
+      <VideoRolagem src={pexelsVideo('852388/852388-sd_640_360_24fps.mp4')} ate={0.75} />
       <FimVitral imagem={imagem} alt={alt} />
-      <Reflexo />
     </>
   );
 }
