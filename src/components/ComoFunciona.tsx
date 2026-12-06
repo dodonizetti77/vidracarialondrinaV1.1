@@ -101,20 +101,27 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
     );
   }
 
-  // Espelhos: começa espelhada; uma linha prateada atravessa e revela a imagem real
+  // Espelhos: a câmera anda em direção a um espelho redondo (leve 3D), "entra" nele
+  // e o reflexo se abre em círculo mostrando a foto da Vitral. Foto da sala: Pexels (uso livre).
   if (efeito === 'espelho') {
+    const sala = 'https://images.pexels.com/photos/17336958/pexels-photo-17336958.jpeg?auto=compress&cs=tinysrgb&w=1400';
+    const abertura = 'calc(max(0, var(--p) - 0.3) * 230%)';
     return (
-      <>
-        <FotoBase imagem={imagem} alt={alt} />
-        <div className="absolute inset-0" style={{ clipPath: 'inset(0 0 0 calc(var(--p) * 100%))' }} aria-hidden="true">
-          <img src={imagem} alt="" loading="lazy" decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ transform: 'scaleX(-1) scale(calc(1.18 - var(--p) * 0.18))' }} />
-          <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-slate-200/10 to-white/25" />
-        </div>
-        <div className="absolute inset-y-0 w-[3px] bg-gradient-to-b from-white via-slate-300 to-white shadow-[0_0_24px_6px_rgba(255,255,255,0.6)]"
-          style={{ left: 'calc(var(--p) * 100%)', opacity: 'calc((1 - var(--p)) * 6)' }} aria-hidden="true" />
-      </>
+      <div className="absolute inset-0" style={{ perspective: '900px' }}>
+        <img src={sala} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{
+            transformOrigin: '50% 45%',
+            transform: 'rotateY(calc((1 - min(1, var(--p) * 2)) * 10deg)) scale(calc(1 + min(var(--p), 0.7) * 6))',
+          }} />
+        <img src={imagem} alt={alt} loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{
+            clipPath: `ellipse(${abertura} ${abertura} at 50% 45%)`,
+            transform: 'scale(calc(1.35 - max(0, var(--p) - 0.3) * 0.5))',
+          }} />
+        <Reflexo />
+      </div>
     );
   }
 
