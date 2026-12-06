@@ -101,24 +101,27 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
     );
   }
 
-  // Espelhos: a câmera anda em direção a um espelho redondo (leve 3D), "entra" nele
-  // e o reflexo se abre em círculo mostrando a foto da Vitral. Foto da sala: Pexels (uso livre).
+  // Espelhos: a câmera anda até o espelho de borda iluminada (leve 3D), "entra" nele
+  // e o reflexo se abre mostrando a foto da Vitral. Foto do banheiro: Pexels (uso livre).
+  // O centro do espelho na foto fica em 27% x 31%; object-position prende esse ponto no mesmo lugar da tela.
   if (efeito === 'espelho') {
-    const sala = 'https://images.pexels.com/photos/17336958/pexels-photo-17336958.jpeg?auto=compress&cs=tinysrgb&w=1400';
-    const abertura = 'calc(max(0, var(--p) - 0.3) * 230%)';
+    const banheiro = 'https://images.pexels.com/photos/41389824/pexels-photo-41389824.jpeg?auto=compress&cs=tinysrgb&w=1400';
+    const ponto = '27% 31%';
+    const abre = 'max(0, var(--p) - 0.35)';
     return (
       <div className="absolute inset-0" style={{ perspective: '900px' }}>
-        <img src={sala} alt="" aria-hidden="true" loading="lazy" decoding="async"
+        <img src={banheiro} alt="" aria-hidden="true" loading="lazy" decoding="async"
           className="absolute inset-0 w-full h-full object-cover will-change-transform"
           style={{
-            transformOrigin: '50% 45%',
-            transform: 'rotateY(calc((1 - min(1, var(--p) * 2)) * 10deg)) scale(calc(1 + min(var(--p), 0.7) * 6))',
+            objectPosition: ponto,
+            transformOrigin: ponto,
+            transform: 'rotateY(calc((1 - min(1, var(--p) * 2)) * 12deg)) scale(calc(1 + min(var(--p), 0.75) * 4.5))',
           }} />
         <img src={imagem} alt={alt} loading="lazy" decoding="async"
           className="absolute inset-0 w-full h-full object-cover will-change-transform"
           style={{
-            clipPath: `ellipse(${abertura} ${abertura} at 50% 45%)`,
-            transform: 'scale(calc(1.35 - max(0, var(--p) - 0.3) * 0.5))',
+            clipPath: `ellipse(calc(${abre} * 220%) calc(${abre} * 270%) at ${ponto})`,
+            transform: 'scale(calc(1.35 - max(0, var(--p) - 0.35) * 0.55))',
           }} />
         <Reflexo />
       </div>
@@ -145,25 +148,25 @@ function Visual({ efeito, imagem, alt }: { efeito: Efeito; imagem: string; alt: 
     );
   }
 
-  // Fachadas: grade de vidros espelhados que clareiam em diagonal
+  // Fachadas: olhando de baixo um prédio de vidro, a câmera sobe em direção ao topo,
+  // e no fim aparece a foto da Vitral. Foto do prédio: Pexels (uso livre).
   if (efeito === 'fachada') {
-    const colunas = 4;
-    const linhas = 3;
+    const predio = 'https://images.pexels.com/photos/26238613/pexels-photo-26238613.jpeg?auto=compress&cs=tinysrgb&w=1600';
     return (
-      <>
-        <FotoBase imagem={imagem} alt={alt} />
-        <div className="absolute inset-0 grid grid-cols-4 grid-rows-3" aria-hidden="true">
-          {Array.from({ length: colunas * linhas }, (_, k) => {
-            const atraso = (((k % colunas) + Math.floor(k / colunas)) / (colunas + linhas - 2)) * 0.7;
-            return (
-              <div key={k}
-                className="border border-white/25 bg-gradient-to-br from-navy-700/90 via-cyan-700/60 to-sky-300/50"
-                style={{ opacity: `calc(1 - (var(--p) - ${atraso.toFixed(3)}) * 5)` }} />
-            );
-          })}
-        </div>
+      <div className="absolute inset-0" style={{ perspective: '1000px' }}>
+        <img src={predio} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{
+            objectPosition: '50% 100%',
+            transformOrigin: '50% 15%',
+            transform: 'rotateX(calc((1 - var(--p)) * 14deg)) scale(calc(1.05 + var(--p) * 1.6))',
+            opacity: 'calc((0.82 - var(--p)) * 7)',
+          }} />
+        <img src={imagem} alt={alt} loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover will-change-transform"
+          style={{ transform: 'scale(calc(1.25 - max(0, var(--p) - 0.68) * 0.7))', opacity: 'calc((var(--p) - 0.68) * 7)' }} />
         <Reflexo />
-      </>
+      </div>
     );
   }
 
