@@ -14,8 +14,8 @@
  */
 
 // ==== PREENCHER (depois de criar a conversão "Clique no WhatsApp" no Google Ads) ====
-const GOOGLE_ADS_ID = ''; // ex.: 'AW-123456789'
-const CONVERSAO_WHATSAPP = ''; // ex.: 'AbC-D_efG12hIjK' (o "rótulo" da conversão)
+const GOOGLE_ADS_ID = 'AW-10987112049';
+const CONVERSAO_WHATSAPP = 'SOs8CLqqj8YdEPGMiPco'; // conversão "Clique no WhatsApp" (criada 05/12/2026)
 const GA4_ID = ''; // ex.: 'G-ABC123XYZ' (opcional)
 // ===================================================================================
 
