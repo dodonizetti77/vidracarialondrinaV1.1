@@ -11,7 +11,7 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "https://i.postimg.cc/4mwnj2XC/LOGO-circle.png",
+      "src": "/imagens/4mwnj2XC-LOGO-circle.png",
       "sizes": "any",
       "type": "image/png"
     }
@@ -32,7 +32,7 @@
       "url": "/contato",
       "icons": [
     {
-      "src": "https://i.postimg.cc/4mwnj2XC/LOGO-circle.png",
+      "src": "/imagens/4mwnj2XC-LOGO-circle.png",
       "sizes": "any",
       "type": "image/png"
     }
@@ -45,7 +45,7 @@
       "url": "/servicos",
       "icons": [
     {
-      "src": "https://i.postimg.cc/4mwnj2XC/LOGO-circle.png",
+      "src": "/imagens/4mwnj2XC-LOGO-circle.png",
       "sizes": "any",
       "type": "image/png"
     }

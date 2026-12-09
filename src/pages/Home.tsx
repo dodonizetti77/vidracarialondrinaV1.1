@@ -53,7 +53,7 @@ export default function Home() {
     {
       title: "Box para Banheiro",
       description: "Box de vidro temperado 8mm com acabamento premium e instalação profissional",
-      image: "https://i.postimg.cc/MpJRMg4R/servicos-box-para-banheiro.png",
+      image: "/imagens/MpJRMg4R-servicos-box-para-banheiro.png",
       features: ["Vidro temperado 8mm", "Perfis em alumínio premium", "Garantia de 5 anos"],
       link: "#orcamento"
     },
@@ -72,23 +72,23 @@ export default function Home() {
     {
       title: "Janelas de Vidro",
       description: "Janelas de vidro temperado para residências e empresas",
-      image: "https://i.postimg.cc/y8hRFv4W/Vidracaria-Londrina-janelas.png",
+      image: "/imagens/y8hRFv4W-Vidracaria-Londrina-janelas.png",
       features: ["Vidro temperado", "Perfis modernos", "Isolamento térmico"],
       link: "#orcamento"
     },
     {
       title: "Guarda-Corpo",
       description: "Guarda-corpo em vidro temperado para sacadas, escadas e mezaninos",
-      image: "https://i.postimg.cc/9QP9GJ5r/servicos-guarda-corpo.png",
+      image: "/imagens/9QP9GJ5r-servicos-guarda-corpo.png",
       features: ["Segurança certificada", "Vidro laminado", "Instalação especializada"],
       link: "#orcamento"
     },
     {
       title: "Fachadas de Vidro",
       description: "Fachadas comerciais em vidro temperado e laminado",
-      image: "https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png",
+      image: "/imagens/L8FfYG7g-pele-de-vidro-vidracaria-londrina.png",
       slides: [
-        { src: "https://i.postimg.cc/L8FfYG7g/pele-de-vidro-vidracaria-londrina.png", posicao: "50% 50%" },
+        { src: "/imagens/L8FfYG7g-pele-de-vidro-vidracaria-londrina.png", posicao: "50% 50%" },
         { src: "https://images.pexels.com/photos/26238613/pexels-photo-26238613.jpeg?auto=compress&cs=tinysrgb&w=800", posicao: "50% 50%" },
       ],
       features: ["Estrutura em alumínio", "Vidros de segurança", "Projeto completo"],
@@ -97,7 +97,7 @@ export default function Home() {
     {
       title: "Escadas de Vidro",
       description: "Escadas e degraus em vidro temperado para ambientes sofisticados",
-      image: "https://i.postimg.cc/cLGYgPjg/escada-de-vidro-Vidracaria-Londrina.png",
+      image: "/imagens/cLGYgPjg-escada-de-vidro-Vidracaria-Londrina.png",
       features: ["Vidro temperado", "Design exclusivo", "Estrutura reforçada"],
       link: "#orcamento"
     }
@@ -136,7 +136,7 @@ export default function Home() {
     "@type": "LocalBusiness",
     "name": "Vitral Vidros",
     "alternateName": ["Vidraçaria Londrina - Vitral Vidros", "Vidraçaria Vitral Plus"],
-    "image": "https://i.postimg.cc/4mwnj2XC/LOGO-circle.png",
+    "image": "/imagens/4mwnj2XC-LOGO-circle.png",
     "description": "Vidraçaria em Londrina especializada em box para banheiro, espelhos, fachadas de vidro, portas automáticas e guarda-corpo. Mais de 20 anos de experiência.",
     "address": {
       "@type": "PostalAddress",
@@ -171,7 +171,7 @@ export default function Home() {
         description="Vidraçaria em Londrina com mais de 20 anos de experiência. Especializada em box para banheiro, espelhos sob medida, fachadas de vidro, portas automáticas e guarda-corpo. Parcelamento em até 18x sem juros."
         keywords="vidraçaria londrina, box para banheiro londrina, espelhos londrina, fachadas de vidro, vidro temperado, guarda-corpo vidro, portas automáticas, vitral vidros, vidraçaria, londrina pr"
         canonical="https://www.vidracarialondrina.com.br"
-        ogImage="https://i.postimg.cc/4mwnj2XC/LOGO-circle.png"
+        ogImage="/imagens/4mwnj2XC-LOGO-circle.png"
         schema={schemaOrg}
       />
       <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 overflow-hidden pt-20">

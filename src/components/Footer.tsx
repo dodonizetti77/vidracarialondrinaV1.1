@@ -174,7 +174,7 @@ export default function Footer() {
             >
               <span className="text-sm">Criado por RexWeb</span>
               <img
-                src="https://i.postimg.cc/B6TqkhWp/logo-rexweb.png"
+                src="/imagens/logo-rexweb.png"
                 alt="RexWeb Logo"
                 loading="lazy"
                 decoding="async"

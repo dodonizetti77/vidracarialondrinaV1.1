@@ -25,7 +25,7 @@ export default function Services() {
         "Garantia de qualidade"
       ],
       color: "from-blue-500 to-cyan-500",
-      image: "https://i.postimg.cc/dv4GjNCf/Box-para-Banheiro.jpg"
+      image: "/imagens/dv4GjNCf-Box-para-Banheiro.jpg"
     },
     {
       icon: Maximize2,
@@ -40,7 +40,7 @@ export default function Services() {
         "Espelhos decorativos personalizados"
       ],
       color: "from-cyan-500 to-teal-500",
-      image: "https://i.postimg.cc/vM35t2nr/Espelhos.jpg"
+      image: "/imagens/vM35t2nr-Espelhos.jpg"
     },
     {
       icon: Building2,
@@ -55,7 +55,7 @@ export default function Services() {
         "Projetos customizados"
       ],
       color: "from-teal-500 to-green-500",
-      image: "https://i.postimg.cc/mR87yp9q/Fachadas-de-Vidro.jpg"
+      image: "/imagens/mR87yp9q-Fachadas-de-Vidro.jpg"
     },
     {
       icon: DoorOpen,
@@ -70,7 +70,7 @@ export default function Services() {
         "Instalação completa"
       ],
       color: "from-green-500 to-emerald-500",
-      image: "https://i.postimg.cc/q0j2xDKb/Portas-Automaticas.png"
+      image: "/imagens/q0j2xDKb-Portas-Automaticas.png"
     },
     {
       icon: Sparkles,
@@ -85,7 +85,7 @@ export default function Services() {
         "Corte sob medida"
       ],
       color: "from-emerald-500 to-cyan-500",
-      image: "https://i.postimg.cc/DFB1PpsF/Vidro-Temperado.jpg"
+      image: "/imagens/DFB1PpsF-Vidro-Temperado.jpg"
     },
     {
       icon: Waves,
@@ -100,7 +100,7 @@ export default function Services() {
         "Ideal para áreas urbanas"
       ],
       color: "from-cyan-500 to-blue-500",
-      image: "https://i.postimg.cc/Nf2yg4pD/Vidro-Duplo-Termo-Acustico.jpg"
+      image: "/imagens/Nf2yg4pD-Vidro-Duplo-Termo-Acustico.jpg"
     },
     {
       icon: Grid3x3,
@@ -115,7 +115,7 @@ export default function Services() {
         "Manutenção facilitada"
       ],
       color: "from-blue-500 to-violet-500",
-      image: "https://i.postimg.cc/63sKfrdy/Divisorias-de-Vidro.jpg"
+      image: "/imagens/63sKfrdy-Divisorias-de-Vidro.jpg"
     },
     {
       icon: Film,
@@ -130,7 +130,7 @@ export default function Services() {
         "Instalação profissional"
       ],
       color: "from-violet-500 to-purple-500",
-      image: "https://i.postimg.cc/vM35t2nh/Peliculas-para-Vidros.jpg"
+      image: "/imagens/vM35t2nh-Peliculas-para-Vidros.jpg"
     },
     {
       icon: Hammer,
@@ -145,7 +145,7 @@ export default function Services() {
         "Certificado de segurança"
       ],
       color: "from-purple-500 to-pink-500",
-      image: "https://i.postimg.cc/ZZTr3zWs/Guarda-Corpo-de-Vidro.jpg"
+      image: "/imagens/ZZTr3zWs-Guarda-Corpo-de-Vidro.jpg"
     },
     {
       icon: Table,
@@ -160,7 +160,7 @@ export default function Services() {
         "Medidas personalizadas"
       ],
       color: "from-pink-500 to-rose-500",
-      image: "https://i.postimg.cc/KFJtDpTs/Tampos-de-Vidro.jpg"
+      image: "/imagens/KFJtDpTs-Tampos-de-Vidro.jpg"
     },
     {
       icon: Sparkles,
@@ -175,7 +175,7 @@ export default function Services() {
         "Sob medida"
       ],
       color: "from-rose-500 to-orange-500",
-      image: "https://i.postimg.cc/rcQ5NZW6/Vidro-Jateado.jpg"
+      image: "/imagens/rcQ5NZW6-Vidro-Jateado.jpg"
     },
     {
       icon: Star,
@@ -190,7 +190,7 @@ export default function Services() {
         "Para fachadas e janelas"
       ],
       color: "from-orange-500 to-amber-500",
-      image: "https://i.postimg.cc/xYtL3pHQ/Vidro-Laminado-Refletivo.jpg"
+      image: "/imagens/xYtL3pHQ-Vidro-Laminado-Refletivo.jpg"
     }
   ];
 

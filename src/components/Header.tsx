@@ -74,7 +74,7 @@ export default function Header({ currentPage, onNavigate, onAbrirServico }: Head
             title="Vitral Vidros"
           >
             <img
-              src="https://i.postimg.cc/4mwnj2XC/LOGO-circle.png"
+              src="/imagens/4mwnj2XC-LOGO-circle.png"
               alt="Vitral Vidros - Logo"
               className="w-14 h-14 object-contain transform group-hover:scale-110 transition-transform duration-300"
               width={56}
